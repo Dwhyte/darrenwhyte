@@ -1,0 +1,6 @@
+/
+  Cache-Control: public, max-age=60, must-revalidate
+/work/*
+  Cache-Control: public, max-age=60, must-revalidate
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable

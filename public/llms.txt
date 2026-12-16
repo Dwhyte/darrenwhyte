@@ -1,0 +1,21 @@
+# Darren J Whyte
+
+> Product engineer · Embedded with customers · Fort Lauderdale, FL
+
+I help teams shape and build products, from the systems behind them to the screens people use. At Sema4.ai, I helped users see what their AI agents were doing in real time. At gen.video, I led the design and build of the entire interface for PartnrUp, the product the company rebranded around.
+
+## Case studies
+
+- [Sema4.ai](https://darrenjevon.me/work/sema4): Build AI features people can trust
+- [gen.video / PartnrUp](https://darrenjevon.me/work/partnrup): Turn a product vision into something people can use
+- [Gray Television](https://darrenjevon.me/work/gray): Move critical content without losing any
+- [Edulence](https://darrenjevon.me/work/edulence): Help customers adopt software
+
+## Currently building
+
+- [Evie](https://hievie.app/): I started Evie to help creators make short-form videos from their phones with the AI tools they already use, like Claude, Grok and ChatGPT. It makes it easier to move each video from filming to editing.
+
+## Contact
+
+- [Contact Darren](https://darrenjevon.me/#contact)
+- [LinkedIn](https://www.linkedin.com/in/darren-j-whyte/)
