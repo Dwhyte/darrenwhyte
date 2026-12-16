@@ -12,7 +12,7 @@ const action = useState('composerAction', () => 'idle')
     class="relative overflow-hidden pt-[clamp(36px,4.5vw,64px)] pb-[clamp(88px,10vw,140px)]"
     :class="{ paused: !visible }"
   >
-    <div aria-hidden="true" class="absolute inset-y-0 inset-x-(--gutter) border-x border-hairline">
+    <div aria-hidden="true" class="absolute inset-y-0 inset-x-(--gutter)">
       <div class="mx-auto h-full w-px bg-hairline/70" />
     </div>
     <ThemeSwitch />

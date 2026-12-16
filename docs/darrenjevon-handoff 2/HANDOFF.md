@@ -2,7 +2,7 @@
 
 You are building Darren Whyte's personal portfolio site from an approved design prototype. The design and the motion are final. Your job is to turn it into a production site that is fast, accessible, findable in search and easy to maintain, without losing any of the feel.
 
-Read this whole file before you start. When the prototype and this file disagree, this file wins. When something isn't covered here, match the prototype.
+**Read UPDATE.md first.** It lists the latest design changes and replaces sections 5.3 (Work) and 5.5 (Darren AI) below. Then read this whole file. When the prototype and this file disagree, this file wins (and UPDATE.md wins over both). When something isn't covered here, match the prototype.
 
 ---
 
@@ -21,6 +21,9 @@ darrenjevon-handoff/
     logos/james-ross.svg
     logos/partnrup.png                    800x200, transparent, black wordmark
     logos/partnrup-dark.png               same, white wordmark for dark mode
+    logos/gray-g-mark.png, partnrup-mark.png   demo top-bar marks
+    images/creators/*.jpg                 6 creator photos for the PartnrUp cards view
+  UPDATE.md                   latest design changes, read first
   ASSET-MAP.md                maps every /_blob/<id> in the prototype to a file above
 ```
 
@@ -171,7 +174,7 @@ Section order, ids and labels (keep the ids; the nav and in-page links use them)
 **Layout** (all left-aligned on the grid line):
 
 - "Hi, I'm Darren Whyte." (Geist 500, 20px). This is the page's `<h1>`.
-- Mono meta: `Product engineer · Embedded with customers · Fort Lauderdale, FL`
+- Mono meta: `Product engineer · Fort Lauderdale, FL`
 - Portrait card, 160px wide, rounded 24px
 - Headline: `I help you build software your customers love using.` (wraps naturally into two lines), with **love** in italic blue after the sequence
 - Paragraph (max-width 620px): *I help teams shape and build products, from the systems behind them to the screens people use. At Sema4.ai, I helped users see what their AI agents were doing in real time. At gen.video, I led the design and build of the entire interface for PartnrUp, the product the company rebranded around.*
@@ -226,6 +229,8 @@ Rules:
 - **Reduced motion:** static, wrapped, centered row with no duplicates.
 
 ### 5.3 Work (`#work`)
+
+> **Superseded by UPDATE.md.** The tiles and case studies below were replaced by four live demos. Keep the header copy and filter pills from this section.
 
 **Header:** "(01) Work" label, **What are you working on?**, and intro: *I've helped small businesses and enterprise teams tackle some pretty gnarly technical problems. If one of these looks familiar, here's what we built and what changed.*
 
@@ -285,6 +290,8 @@ This is a port of React Bits "Specular Button" (MIT). The GLSL shaders and the J
 
 ### 5.5 Darren AI (`#ai`)
 
+> **Superseded by UPDATE.md** for layout (full-bleed, fit report overlay). The copy, working state, server route and fallback below still apply.
+
 A dark rounded card section (`#0E0E0E`, radius 28px, centered max-width 1240px) with its own hero moment.
 
 - **Copy:** label "(02) Darren AI · built by Darren", title **Tell me what you're hiring for.**, and the subcopy from the prototype.
@@ -329,7 +336,7 @@ A full-bleed section on `#0A0A0C`.
 
 - **About:** port the copy exactly. The key lines are "I like getting close to the people doing the work." and "…I stay close after launch to help with rollout and adoption, so what we built actually gets used."
 - **Closing:** *Tell me what you're building and what you want your customers to be able to do.*, then **Leave Darren a note** (opens the Darren AI contact path), then LinkedIn ↗.
-- **Footer:** © {current year} Darren J Whyte · "Portrait: ink over photo, inked in on load".
+- **Footer:** © {current year} Darren J Whyte, centered. Nothing else.
 
 ### 5.8 Dock nav
 

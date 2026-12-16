@@ -21,7 +21,7 @@ Darren AI is a local demo. The browser matches example keywords to three approve
 - `content/work.ts` supplies companies, filters, outcomes, case studies and board notes. The `demo` field specifies the visual to use from `app/components/work/demos`.
 - `content/darren-ai.ts` holds the samples, verified stories, matching rules and résumé mapping.
 - `content/evie.ts` and `content/logos.ts` specify screen order and logo links.
-- `app/assets/css/main.css` defines the theme, motion and effects. The original reference and asset map are in `docs/darrenjevon-handoff`.
+- `app/assets/css/main.css` defines the theme, motion and effects. The original reference and asset map are in `docs/darrenjevon-handoff 2`.
 
 Generated assets are checked in so a normal build needs no browser. Run `pnpm exec playwright install chromium` once, then `pnpm assets` after editing the source copy. This regenerates the five social cards, three one-page résumé drafts, Apple touch icon, responsive portraits, Geist webfonts and `llms.txt`. To use installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome`. If replacing the drafts with approved PDFs, remove the résumé generation loop in `scripts/assets.mjs` to preserve the new files.
 

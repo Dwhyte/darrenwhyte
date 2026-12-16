@@ -1,6 +1,6 @@
 # Darren J Whyte
 
-> Product engineer · Embedded with customers · Fort Lauderdale, FL
+> Product engineer · Fort Lauderdale, FL
 
 I help teams shape and build products, from the systems behind them to the screens people use. At Sema4.ai, I helped users see what their AI agents were doing in real time. At gen.video, I led the design and build of the entire interface for PartnrUp, the product the company rebranded around.
 

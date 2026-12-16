@@ -2842,3 +2842,27 @@ mark {
     animation-delay: 3.45s, 4.1s, 4.75s;
   }
 }
+
+.pgguide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.pgguide i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f0f0ec;
+  transition: background-color 0.4s;
+}
+.pgguide i:first-child {
+  left: clamp(24px, 6vw, 96px);
+}
+.pgguide i:last-child {
+  right: clamp(24px, 6vw, 96px);
+}
+.dark .pgguide i {
+  background: #1e1e1e;
+}

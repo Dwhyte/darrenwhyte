@@ -2,7 +2,8 @@
 usePortfolioSeo()
 </script>
 <template>
-  <div>
+  <div class="relative isolate">
+    <div class="pgguide" aria-hidden="true"><i></i><i></i></div>
     <main id="main">
       <HeroIntro />
       <LogoMarquee />

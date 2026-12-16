@@ -1,6 +1,6 @@
 export const site = {
   name: "Hi, I'm Darren Whyte.",
-  meta: 'Product engineer · Embedded with customers · Fort Lauderdale, FL',
+  meta: 'Product engineer · Fort Lauderdale, FL',
   headline: 'I help you build software your customers love using.',
   intro: 'I help teams shape and build products, from the systems behind them to the screens people use.',
   experience:
