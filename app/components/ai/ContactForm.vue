@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { site } from '~~/content/site'
-const props = defineProps<{ role: string }>()
-const fields = reactive({ name: '', email: '', company: '', message: '', website: '', includeRole: false })
+const props = defineProps<{ role: string; drawer?: boolean }>()
+const fields = reactive({
+  name: '',
+  email: '',
+  company: '',
+  message: props.drawer ? 'Hi Darren, I’m hiring for this role and your fit report caught my eye. ' : '',
+  website: '',
+  includeRole: !!props.drawer,
+})
 const sending = ref(false),
   sent = ref(false),
   error = ref(''),
@@ -35,7 +42,7 @@ function verify() {
     id = api()?.render(widget.value, {
       sitekey,
       action: 'contact',
-      theme: 'dark',
+      theme: props.drawer && !document.documentElement.classList.contains('dark') ? 'light' : 'dark',
       size: widget.value.clientWidth < 300 ? 'compact' : 'normal',
       callback: (value) => {
         token.value = value
@@ -94,20 +101,17 @@ async function send() {
 }
 </script>
 <template>
-  <div class="in mt-14 border-t border-white/20 pt-8">
-    <h3 class="mb-1.5 text-2xl font-medium tracking-[-.02em]">Contact Darren</h3>
-    <p class="mb-6 text-[#aaa]">Goes straight to him. No account needed.</p>
+  <div :class="drawer ? '' : 'in mt-14 border-t border-white/20 pt-8'">
+    <template v-if="!drawer">
+      <h3 class="mb-1.5 text-2xl font-medium tracking-[-.02em] leading-[1.2]">Contact Darren</h3>
+      <p class="mb-6 text-[#A8A8A8]">Goes straight to him. No account needed.</p>
+    </template>
     <p v-if="sent" role="status">Thanks. Darren will be in touch.</p>
-    <form
-      v-else
-      class="flex flex-wrap gap-x-8 gap-y-5 text-sm font-medium"
-      @submit.prevent="send"
-      @focusin="verify"
-    >
-      <label class="field"
+    <form v-else :class="drawer ? 'frform' : 'section-contact'" @submit.prevent="send" @focusin="verify">
+      <label
         >Name<input v-model.trim="fields.name" name="name" required maxlength="120" autocomplete="name"
       /></label>
-      <label class="field"
+      <label
         >Work email<input
           v-model.trim="fields.email"
           name="email"
@@ -116,33 +120,36 @@ async function send() {
           type="email"
           autocomplete="email"
       /></label>
-      <label class="field basis-full!"
-        >Company or role <span class="font-normal text-[#aaa]">(optional)</span
+      <label
+        ><span>Company or role <small>(optional)</small></span
         ><input v-model.trim="fields.company" maxlength="200" name="company" autocomplete="organization"
       /></label>
-      <label class="w-full"
+      <label
         >Message<textarea
           v-model="fields.message"
           name="message"
           required
           maxlength="6000"
-          rows="4"
-          class="mt-1.5 block w-full rounded-xl border border-white/40 p-3.5 text-base font-normal"
+          :rows="drawer ? 5 : 4"
         />
       </label>
       <label class="absolute -left-[9999px]" aria-hidden="true"
         >Website<input v-model="fields.website" tabindex="-1" name="website" autocomplete="off"
       /></label>
-      <label
-        v-if="role.trim()"
-        class="flex min-h-11 w-full items-center gap-2.5 text-[15px] font-normal text-[#cfcfcf]"
-        ><input v-model="fields.includeRole" type="checkbox" class="size-[18px] accent-[#8ea0ff]" />Include
-        the role details I entered above</label
+      <label v-if="role.trim()" class="frcheck"
+        ><input v-model="fields.includeRole" type="checkbox" />{{
+          drawer ? 'Include the role details I entered' : 'Include the role details I entered above'
+        }}</label
       >
       <div ref="widget" class="w-full empty:hidden" />
       <button
+        type="submit"
         :disabled="sending"
-        class="min-h-12 rounded-full bg-white px-[26px] py-3.5 text-base text-black disabled:opacity-60"
+        :class="
+          drawer
+            ? 'frbtn pri'
+            : 'min-h-12 rounded-full bg-white px-[26px] py-3.5 text-base font-medium text-black'
+        "
       >
         {{ sending ? 'Sending…' : 'Send to Darren' }}
       </button>
@@ -152,3 +159,29 @@ async function send() {
     </form>
   </div>
 </template>
+<style>
+.section-contact {
+  display: flex;
+  flex-wrap: wrap;
+}
+.section-contact label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 100%;
+  font-size: 14px;
+  font-weight: 500;
+}
+.section-contact label:nth-child(-n + 2) {
+  flex-basis: 260px;
+}
+.section-contact small {
+  font-size: inherit;
+  color: #a8a8a8;
+  font-weight: 400;
+}
+.section-contact label.frcheck {
+  flex-direction: row;
+  font-size: 15px;
+  font-weight: 400;
+}
+</style>

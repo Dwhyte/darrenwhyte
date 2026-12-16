@@ -1,120 +1,283 @@
 <script setup lang="ts">
-import { pick, samples, resumes } from '~~/content/darren-ai'
-import { site } from '~~/content/site'
+import { pick, samples } from '~~/content/darren-ai'
+import type { DemoId } from '~~/content/fit-report'
 const action = useState('composerAction', () => 'idle')
+const filter = useState('workFilter', () => 'All work')
 const reduced = useReducedMotion()
 const role = ref('')
 const composer = useTemplateRef('composer')
+const reopen = useTemplateRef('reopen')
 const contact = ref(false)
 const fromResume = ref(false)
 const phase = ref<'idle' | 'working' | 'writing' | 'result'>('idle')
-const answer = computed(() => pick(role.value))
+const open = ref(false)
+const startInDrawer = ref(false)
+const story = computed(() => pick(role.value))
+const roleShort = computed(() => (role.value.length > 220 ? role.value.slice(0, 220) + '...' : role.value))
+const sendBg = computed(() => (role.value.trim() ? '#2B4BFF' : '#BDBDBD'))
 const chars = ref(0)
 let timer: ReturnType<typeof setTimeout>
-function reset(clear = false) {
+function finish() {
   clearTimeout(timer)
+  chars.value = story.value.lead.length
+  phase.value = 'result'
+}
+function openReport(drawer = false) {
+  startInDrawer.value = drawer
+  open.value = true
+}
+function submit() {
+  if (!role.value.trim()) return composer.value?.focus()
+  contact.value = false
+  phase.value = 'working'
+  chars.value = 0
+  openReport()
+  if (reduced.value) return finish()
+  function write() {
+    phase.value = 'writing'
+    chars.value = Math.min(chars.value + 3, story.value.lead.length)
+    if (chars.value === story.value.lead.length) return finish()
+    timer = setTimeout(write, 22)
+  }
+  timer = setTimeout(write, 2300)
+}
+async function close() {
+  open.value = false
+  await nextTick()
+  reopen.value?.focus({ preventScroll: true })
+}
+async function edit(clear: boolean) {
+  clearTimeout(timer)
+  open.value = false
   phase.value = 'idle'
   contact.value = false
   if (clear) role.value = ''
-  nextTick(() => requestAnimationFrame(() => composer.value?.focus({ preventScroll: true })))
+  await nextTick()
+  composer.value?.focus()
 }
-function submit() {
-  if (!role.value.trim()) {
-    composer.value?.focus()
-    return
-  }
-  phase.value = 'working'
-  chars.value = 0
-  if (reduced.value) {
-    phase.value = 'result'
-    return
-  }
-  function write() {
-    phase.value = 'writing'
-    chars.value += 2
-    if (chars.value >= answer.value.lead.length) {
-      phase.value = 'result'
-      return
-    }
-    timer = setTimeout(write, 18)
-  }
-  timer = setTimeout(write, 2300)
+async function jump(id: DemoId) {
+  filter.value = 'All work'
+  open.value = false
+  await nextTick()
+  const el = document.getElementById(id === 'evie' ? 'evie' : 'demo-' + id)
+  if (!el) return
+  el.focus({ preventScroll: true })
+  el.scrollIntoView({ behavior: reduced.value ? 'instant' : 'smooth', block: 'start' })
 }
 async function handle(value: string) {
   if (value === 'idle') return
   action.value = 'idle'
   if (value === 'contact') {
+    if (phase.value !== 'idle') return openReport(true)
     contact.value = true
     await nextTick()
-    requestAnimationFrame(() => document.querySelector('#contact')?.scrollIntoView({ block: 'center' }))
-    requestAnimationFrame(() =>
-      document.querySelector<HTMLInputElement>('#contact input[name=name]')?.focus({ preventScroll: true }),
-    )
+    const el = document.querySelector<HTMLInputElement>('#contact input[name=name]')
+    el?.focus({ preventScroll: true })
+    document.querySelector('#contact')?.scrollIntoView({ block: 'center' })
   } else {
     fromResume.value = value === 'resume'
-    reset()
-    document.querySelector('#ai')?.scrollIntoView()
+    await edit(false)
+    document.getElementById('ai')?.scrollIntoView()
   }
 }
+function choose(text: string) {
+  role.value = text
+  composer.value?.focus()
+}
+watch(reduced, (v) => {
+  if (v && phase.value !== 'idle') finish()
+})
 onMounted(() => {
   watch(action, handle)
   void handle(action.value === 'idle' && location.hash === '#contact' ? 'contact' : action.value)
 })
 onBeforeUnmount(() => clearTimeout(timer))
-function choose(text: string) {
-  role.value = text
-  composer.value?.focus()
-}
 </script>
 <template>
   <section
     id="ai"
     aria-labelledby="ai-title"
-    class="relative mx-auto flex w-[calc(100%-24px)] max-w-[1240px] items-center overflow-hidden rounded-[28px] bg-[#0e0e0e] px-[clamp(20px,4vw,40px)] py-[clamp(72px,9vw,120px)] text-[#f2f2f2]"
+    style="
+      position: relative;
+      background: #0e0e0e;
+      color: #f2f2f2;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 40px);
+      overflow: hidden;
+      width: 100%;
+      margin: 0;
+    "
   >
-    <div class="relative mx-auto w-full max-w-[820px]">
-      <div class="mb-7 text-center font-mono text-xs text-[#8ea0ff]">
-        <MonoLabel text="(02) Darren AI" /> <span class="text-[#aaa]">· built by Darren</span>
+    <div
+      aria-hidden="true"
+      style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.7px);
+        background-size: 16px 16px;
+        -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 0, transparent 70%);
+        mask-image: radial-gradient(ellipse at 50% 35%, #000 0, transparent 70%);
+      "
+    ></div>
+    <div style="position: relative; width: 100%; max-width: 820px; margin: 0 auto">
+      <div
+        style="
+          font-family: 'Paper Mono', ui-monospace, monospace;
+          font-size: 12px;
+          letter-spacing: -0.01em;
+          color: #8ea0ff;
+          margin-bottom: 28px;
+          text-align: center;
+        "
+      >
+        <MonoLabel text="(02) Darren AI" /> <span style="color: #9a9a9a">· built by Darren</span>
       </div>
       <h2
         id="ai-title"
-        class="mb-6 text-center text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium tracking-[-.035em] text-balance"
+        style="
+          font-family: 'Geist', sans-serif;
+          font-weight: 500;
+          font-size: clamp(32px, 4vw, 48px);
+          line-height: 1.08;
+          letter-spacing: -0.035em;
+          margin: 0 0 24px;
+          text-align: center;
+          text-wrap: balance;
+        "
       >
         Tell me what you're hiring for.
       </h2>
-      <p class="mx-auto mb-12 max-w-[560px] text-center text-[19px] text-[#cfcfcf]">
-        {{ fromResume ? site.resume : site.ai }}
-      </p>
+      <template v-if="fromResume">
+        <p class="in" style="margin: 0 auto 48px; font-size: 19px; max-width: 640px; text-align: center">
+          Darren has 9+ years of engineering experience, from AI tools to flagship products. To show you the
+          résumé most relevant to your needs, tell me a little about the role or paste the job description
+          here.
+        </p>
+      </template>
+      <template v-if="!fromResume">
+        <p style="margin: 0 auto 48px; color: #cfcfcf; max-width: 560px; text-align: center; font-size: 19px">
+          Tell me a little about the role or paste the job description. I'll show you where my experience
+          fits.
+        </p>
+      </template>
+
       <template v-if="phase === 'idle'">
-        <form class="composer rounded-[22px] bg-white px-5 pt-5 pb-3.5 text-[#111]" @submit.prevent="submit">
-          <label for="role" class="sr-only">Role or job description</label>
+        <form
+          @submit.prevent="submit"
+          style="
+            border: 1px solid #ffffff;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow:
+              0 0 0 6px rgba(43, 75, 255, 0.18),
+              0 24px 60px -20px rgba(43, 75, 255, 0.55);
+            padding: 20px 20px 14px;
+          "
+        >
+          <label
+            for="role"
+            style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"
+            >Role or job description</label
+          >
           <textarea
             id="role"
             ref="composer"
             v-model="role"
             maxlength="6000"
-            rows="3"
-            :placeholder="site.ai"
-            class="w-full resize-none p-1 pb-3 text-lg leading-normal placeholder:text-[#666]"
             @keydown.enter.exact="!$event.isComposing && ($event.preventDefault(), submit())"
-          />
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap gap-2">
+            rows="3"
+            placeholder="Describe the role or paste the job description..."
+            style="
+              width: 100%;
+              box-sizing: border-box;
+              border: 0;
+              outline: none;
+              padding: 4px 4px 12px;
+              font: inherit;
+              font-size: 18px;
+              line-height: 1.5;
+              resize: none;
+              background: transparent;
+              color: #111;
+              min-height: 84px;
+            "
+          ></textarea>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              align-items: center;
+              justify-content: space-between;
+            "
+          >
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
               <button
-                v-for="(text, label) in samples"
-                :key="label"
                 type="button"
-                class="min-h-11 rounded-full border border-[#e2e2e2] bg-[#fafaf9] px-3.5 py-2 text-sm text-[#3d3d3d] hover:border-blue"
-                @click="choose(text)"
+                @click="choose(samples['AI agent platform role'])"
+                style="
+                  border: 1px solid #e2e2e2;
+                  background: #fafaf9;
+                  border-radius: 999px;
+                  padding: 8px 14px;
+                  font: inherit;
+                  font-size: 14px;
+                  color: #3d3d3d;
+                  cursor: pointer;
+                  min-height: 36px;
+                "
               >
-                {{ label }}
+                AI agent platform role
+              </button>
+              <button
+                type="button"
+                @click="choose(samples['Founding product engineer'])"
+                style="
+                  border: 1px solid #e2e2e2;
+                  background: #fafaf9;
+                  border-radius: 999px;
+                  padding: 8px 14px;
+                  font: inherit;
+                  font-size: 14px;
+                  color: #3d3d3d;
+                  cursor: pointer;
+                  min-height: 36px;
+                "
+              >
+                Founding product engineer
+              </button>
+              <button
+                type="button"
+                @click="choose(samples['Senior iOS engineer'])"
+                style="
+                  border: 1px solid #e2e2e2;
+                  background: #fafaf9;
+                  border-radius: 999px;
+                  padding: 8px 14px;
+                  font: inherit;
+                  font-size: 14px;
+                  color: #3d3d3d;
+                  cursor: pointer;
+                  min-height: 36px;
+                "
+              >
+                Senior iOS engineer
               </button>
             </div>
             <button
               type="submit"
               aria-label="Show relevant experience"
-              class="ml-auto grid size-11 place-items-center rounded-full bg-blue text-white disabled:bg-[#767676]"
               :disabled="!role.trim()"
+              :style="
+                'width:44px;height:44px;border-radius:50%;border:0;background:' +
+                sendBg +
+                ';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 44px'
+              "
             >
               <svg
                 width="18"
@@ -132,68 +295,35 @@ function choose(text: string) {
             </button>
           </div>
         </form>
-        <p class="mt-3 text-center text-[13px] text-[#aaa]">
+        <p style="margin: 12px 0 0; font-size: 13px; color: #9a9a9a; text-align: center">
           Answers come only from Darren's verified experience. Press Enter to send.
         </p>
       </template>
-      <div aria-live="polite" class="break-words">
-        <template v-if="phase !== 'idle'">
-          <p class="mb-6 border-b border-white/20 pb-5 text-[#ccc]">
-            <span class="block font-mono text-xs">You</span>{{ role.slice(0, 260)
-            }}{{ role.length > 260 ? '…' : '' }}
-          </p>
-          <p class="mb-4 font-mono text-xs text-[#8ea0ff]">Darren AI · sample answer</p>
-          <div v-if="phase === 'working'" class="space-y-2 font-mono text-[13px]">
-            <p
-              v-for="(status, i) in [
-                'scout is reading the role',
-                'matcher is finding the proof',
-                'inker is writing your brief',
-              ]"
-              :key="status"
-              class="in"
-              :style="{ animationDelay: i * 0.45 + 's' }"
-            >
-              <span class="pulse text-[#8ea0ff]">●</span> {{ status }}
-            </p>
+
+      <template v-else>
+        <div class="frbar in">
+          <div class="frbar-t">
+            <span class="frbar-k">Your fit report</span><span class="frbar-r">{{ roleShort }}</span>
           </div>
-          <p v-if="phase === 'writing'" class="text-xl" aria-hidden="true">
-            {{ answer.lead.slice(0, chars) }}<span class="caret">|</span>
-          </p>
-          <div v-if="phase === 'result'">
-            <p class="mb-6 text-xl">{{ answer.lead }}</p>
-            <p v-if="answer.fit === 'out-of-scope'" class="mb-7 text-lg">{{ site.handoff }}</p>
-            <h3 class="mb-3 font-mono text-xs text-[#bbb]">Verified technologies</h3>
-            <div class="mb-7 flex flex-wrap gap-2">
-              <MonoLabel
-                v-for="tech in answer.technologies"
-                :key="tech"
-                :text="tech"
-                class="rounded-full border border-white/20 px-3 py-1.5"
-              />
-            </div>
-            <h3 class="font-mono text-xs text-[#bbb]">Most relevant work</h3>
-            <a
-              v-for="item in answer.relevantWork"
-              :key="item.title"
-              :href="item.caseId === 'evie' ? '#evie' : '/work/' + item.caseId"
-              class="block border-b border-white/15 py-3 hover:text-[#8ea0ff]"
-              >{{ item.title }} ↗<span class="block text-sm text-[#bbb]">{{ item.why }}</span></a
-            >
-            <div class="mt-7 flex flex-wrap items-center gap-5 text-sm">
-              <a
-                class="rounded-full bg-white px-5 py-3 font-medium text-black"
-                download
-                :href="'/resume/Darren-Whyte-Resume-' + resumes[answer.storyId] + '.pdf'"
-                >Get my résumé</a
-              >
-              <button class="min-h-11" @click="reset()">Revise the role</button
-              ><button class="min-h-11" @click="reset(true)">Start over</button>
-            </div>
+          <div class="frbar-a">
+            <button type="button" class="frbtn pri" ref="reopen" @click="openReport()">Open report</button
+            ><button type="button" class="frlink" @click="edit(true)">Start over</button>
           </div>
-        </template>
-      </div>
-      <div id="contact"><ContactForm v-if="contact || phase === 'result'" :role="role" /></div>
+        </div>
+      </template>
+      <ContactForm v-if="contact && !open" id="contact" :role="role" />
     </div>
   </section>
+  <FitReport
+    v-if="open && phase !== 'idle'"
+    :role="role.trim()"
+    :story="story"
+    :phase="phase"
+    :chars="chars"
+    :start-in-drawer="startInDrawer"
+    @close="close"
+    @edit="edit"
+    @jump="jump"
+  />
 </template>
+<style src="../../assets/css/fit-report.css"></style>
