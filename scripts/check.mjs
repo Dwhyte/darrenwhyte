@@ -5,7 +5,7 @@ import { companies } from '../content/work.ts'
 import { site } from '../content/site.ts'
 import { samples, resumes } from '../content/darren-ai.ts'
 
-const origin = 'https://darrenjevon.me'
+const origin = 'https://darrenwhyte.com'
 const browser = await chromium.launch(
   process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {},
 )

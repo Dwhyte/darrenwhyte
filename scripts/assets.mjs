@@ -84,7 +84,7 @@ try {
    article p+p{margin-top:5px;color:#555}
    `,
       `<header><div><h1>Darren J Whyte</h1><small>Product engineer · Fort Lauderdale, FL</small></div>
-   <nav><a href="https://darrenjevon.me/">darrenjevon.me</a><br><a href="${site.linkedin}">LinkedIn ↗</a> · <a href="${site.github}">GitHub ↗</a></nav></header>
+   <nav><a href="https://darrenwhyte.com/">darrenwhyte.com</a><br><a href="${site.linkedin}">LinkedIn ↗</a> · <a href="${site.github}">GitHub ↗</a></nav></header>
    <p class="summary">${escape(key === 'H' ? site.intro : story.lead)}</p><p class="tech">${story.technologies.join(' · ')}</p>
    ${companies.map((c) => `<article><small>${c.years}</small><h2>${escape(c.co)}</h2><p>${escape(c.did)}</p><p>${escape(c.changed)}</p></article>`).join('')}`,
     )
@@ -110,7 +110,7 @@ ${site.intro + site.experience}
 
 ## Case studies
 
-${companies.map((c) => '- [' + c.co + '](https://darrenjevon.me/work/' + c.id + '): ' + c.outcome).join('\n')}
+${companies.map((c) => '- [' + c.co + '](https://darrenwhyte.com/work/' + c.id + '): ' + c.outcome).join('\n')}
 
 ## Currently building
 
@@ -118,7 +118,7 @@ ${companies.map((c) => '- [' + c.co + '](https://darrenjevon.me/work/' + c.id + 
 
 ## Contact
 
-- [Contact Darren](https://darrenjevon.me/#contact)
+- [Contact Darren](https://darrenwhyte.com/#contact)
 - [LinkedIn](${site.linkedin})
 `,
 )

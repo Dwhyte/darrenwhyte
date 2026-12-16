@@ -72,7 +72,7 @@ function run() {
           :style="{ background: c }"
       /></span>
       <span class="min-w-0 flex-1 truncate rounded-lg border border-line bg-bg px-3 py-1.5"
-        >darrenjevon.me/work/sema4/{{ tabs[index]?.toLowerCase() }}</span
+        >darrenwhyte.com/work/sema4/{{ tabs[index]?.toLowerCase() }}</span
       >
       <span class="hidden md:block"
         ><span :class="{ 'pulse text-[#da4817]': playing }">●</span>

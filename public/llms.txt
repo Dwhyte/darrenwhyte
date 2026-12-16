@@ -6,10 +6,10 @@ I help teams shape and build products, from the systems behind them to the scree
 
 ## Case studies
 
-- [Sema4.ai](https://darrenjevon.me/work/sema4): Build AI features people can trust
-- [gen.video / PartnrUp](https://darrenjevon.me/work/partnrup): Turn a product vision into something people can use
-- [Gray Television](https://darrenjevon.me/work/gray): Move critical content without losing any
-- [Edulence](https://darrenjevon.me/work/edulence): Help customers adopt software
+- [Sema4.ai](https://darrenwhyte.com/work/sema4): Build AI features people can trust
+- [gen.video / PartnrUp](https://darrenwhyte.com/work/partnrup): Turn a product vision into something people can use
+- [Gray Television](https://darrenwhyte.com/work/gray): Move critical content without losing any
+- [Edulence](https://darrenwhyte.com/work/edulence): Help customers adopt software
 
 ## Currently building
 
@@ -17,5 +17,5 @@ I help teams shape and build products, from the systems behind them to the scree
 
 ## Contact
 
-- [Contact Darren](https://darrenjevon.me/#contact)
+- [Contact Darren](https://darrenwhyte.com/#contact)
 - [LinkedIn](https://www.linkedin.com/in/darren-j-whyte/)

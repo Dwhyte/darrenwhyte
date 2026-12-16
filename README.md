@@ -1,6 +1,6 @@
 # Darren Whyte
 
-The personal site for [darrenjevon.me](https://darrenjevon.me). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The only application API is the Resend contact endpoint.
+The personal site for [darrenwhyte.com](https://darrenwhyte.com). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The only application API is the Resend contact endpoint.
 
 ## Development
 
@@ -64,8 +64,8 @@ SITE_ENV=production pnpm build:worker
 pnpm exec cf deploy --prebuilt
 ```
 
-For the first deployment, supply runtime secrets via the CLI’s protected `--secrets-file` option or configure them on the Worker before enabling public contact. The public site URL and canonical URLs use darrenjevon.me. Connect the domain in Cloudflare.
+The deployment attaches darrenwhyte.com to the Worker. The domain must be in the same Cloudflare account. To enable contact delivery, configure the secrets on the Worker or supply them with `cf deploy --prebuilt --secrets-file <path>`. Include the Turnstile site key in the public build settings. The portfolio can deploy before these values are configured, and the contact form directs visitors to LinkedIn until email is available.
 
-Before launch, replace the “Darren to add” decision text on the board backs, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenjevon.me/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+Before launch, replace the “Darren to add” decision text on the board backs, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 The site uses the Latin subset of Paper Mono. The original WOFF2 and OFL are in `public/fonts`. To refresh the subset with FontTools, run `pyftsubset public/fonts/PaperMono-Regular.woff2 --unicodes="U+0020-007E,U+00A0-00FF,U+2000-206F,U+2190-21FF,U+2600-26FF,U+2700-27BF" --flavor=woff2 --output-file=public/fonts/PaperMono-Latin.woff2`.

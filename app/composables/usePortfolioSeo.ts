@@ -1,7 +1,7 @@
 import type { Company } from '~~/content/work'
 import { site } from '~~/content/site'
 export function usePortfolioSeo(company?: Company) {
-  const base = 'https://darrenjevon.me'
+  const base = 'https://darrenwhyte.com'
   const title = company
     ? company.co + ' · ' + company.outcome + ' · Darren Whyte'
     : 'Darren Whyte · Product engineer, embedded with customers'

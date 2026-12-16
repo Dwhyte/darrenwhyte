@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   site: {
-    url: 'https://darrenjevon.me',
+    url: 'https://darrenwhyte.com',
     name: 'Darren Whyte',
     defaultLocale: 'en',
     trailingSlash: false,
