@@ -2,7 +2,7 @@ import { bindings, defineConfig } from 'cf/config'
 export default defineConfig({
   worker: {
     name: 'darrenwhyte',
-    domains: ['darrenwhyte.com'],
+    domains: ['darrenwhyte.com', 'www.darrenwhyte.com'],
     compatibilityDate: '2026-12-16',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint: './.output/server/index.mjs',

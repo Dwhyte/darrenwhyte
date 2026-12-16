@@ -64,7 +64,7 @@ SITE_ENV=production pnpm build:worker
 pnpm exec cf deploy --prebuilt
 ```
 
-The deployment attaches darrenwhyte.com to the Worker. The domain must be in the same Cloudflare account. To enable contact delivery, configure the secrets on the Worker or supply them with `cf deploy --prebuilt --secrets-file <path>`. Include the Turnstile site key in the public build settings. The portfolio can deploy before these values are configured, and the contact form directs visitors to LinkedIn until email is available.
+The deployment attaches darrenwhyte.com and www.darrenwhyte.com to the Worker. The domain must be in the same Cloudflare account. To enable contact delivery, configure the secrets on the Worker or supply them with `cf deploy --prebuilt --secrets-file <path>`. Include the Turnstile site key in the public build settings. The portfolio can deploy before these values are configured, and the contact form directs visitors to LinkedIn until email is available.
 
 Before launch, replace the “Darren to add” decision text on the board backs, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
