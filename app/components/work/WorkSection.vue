@@ -5,19 +5,13 @@ const ready = ref(false)
 onMounted(() => {
   ready.value = true
 })
-const selected = ref<keyof typeof filters>('All work')
-const open = ref<CompanyId>()
-const filtered = computed(() =>
-  companies.filter((c) => (filters[selected.value] as readonly CompanyId[]).includes(c.id)),
-)
-function filterWork(name: keyof typeof filters) {
-  selected.value = name
-  open.value = undefined
-}
+const selected = useState<keyof typeof filters>('workFilter', () => 'All work')
+const included = computed<readonly CompanyId[]>(() => filters[selected.value])
 </script>
 <template>
   <SectionShell
     id="work"
+    class-inner="max-w-[1240px]"
     aria-labelledby="work-title"
     class="pt-[clamp(96px,11vw,160px)] pb-[clamp(56px,7vw,96px)]"
   >
@@ -38,19 +32,16 @@ function filterWork(name: keyof typeof filters) {
         :disabled="!ready"
         :class="{ on: selected === name }"
         :aria-pressed="selected === name"
-        @click="filterWork(name)"
+        @click="selected = name"
       >
         {{ name }}
       </button>
     </div>
-    <TransitionGroup name="filter" tag="div" class="relative">
-      <WorkGroup
-        v-for="company in filtered"
-        :key="company.id"
-        :company="company"
-        :open="open === company.id"
-        @change="open = $event"
-      />
-    </TransitionGroup>
+    <WorkGroup
+      v-for="company in companies"
+      v-show="included.includes(company.id)"
+      :key="company.id"
+      :company="company"
+    />
   </SectionShell>
 </template>

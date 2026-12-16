@@ -18,7 +18,7 @@ Darren AI is a local demo. The browser matches example keywords to three approve
 ## Content and assets
 
 - `content/site.ts` contains the main copy and profile links.
-- `content/work.ts` supplies companies, filters, outcomes, case studies and board notes. The `demo` field specifies the visual to use from `app/components/work/demos`.
+- `content/work.ts` supplies companies, filters, outcomes, demo captions and case studies. The four interactive demos live in `app/components/work/demos`.
 - `content/darren-ai.ts` holds the samples, verified stories, matching rules and résumé mapping.
 - `content/evie.ts` and `content/logos.ts` specify screen order and logo links.
 - `app/assets/css/main.css` defines the theme, motion and effects. The original reference and asset map are in `docs/darrenjevon-handoff 2`.
@@ -66,6 +66,6 @@ pnpm exec cf deploy --prebuilt
 
 The deployment attaches darrenwhyte.com and www.darrenwhyte.com to the Worker. The domain must be in the same Cloudflare account. To enable contact delivery, configure the secrets on the Worker or supply them with `cf deploy --prebuilt --secrets-file <path>`. Include the Turnstile site key in the public build settings. The portfolio can deploy before these values are configured, and the contact form directs visitors to LinkedIn until email is available.
 
-Before launch, replace the “Darren to add” decision text on the board backs, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+Before launch, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 The site uses the Latin subset of Paper Mono. The original WOFF2 and OFL are in `public/fonts`. To refresh the subset with FontTools, run `pyftsubset public/fonts/PaperMono-Regular.woff2 --unicodes="U+0020-007E,U+00A0-00FF,U+2000-206F,U+2190-21FF,U+2600-26FF,U+2700-27BF" --flavor=woff2 --output-file=public/fonts/PaperMono-Latin.woff2`.

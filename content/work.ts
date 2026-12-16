@@ -17,14 +17,9 @@ export interface Company {
   changed: string
   stack: string
   tagline: string
-  steps: string[]
-  sketch: string
-  tiles: {
-    name: string
-    agent: 'PM' | 'Engineer' | 'Designer'
-    demo:
-      'LiveRun' | 'DocReview' | 'Kanban' | 'VueMigration' | 'Stations' | 'Terminal' | 'Adoption' | 'Helpdesk'
-  }[]
+  title: string
+  subline: string
+  caption: string
 }
 export const companies: Company[] = [
   {
@@ -38,26 +33,10 @@ export const companies: Company[] = [
       'Users could watch agents work in real time instead of guessing, and teams could tell whether extracted data matched what people actually needed.',
     stack: 'React · TypeScript · WebSockets · FastAPI · Reducto',
     tagline: 'Live agent views · verified PDF extraction',
-    tiles: [
-      {
-        demo: 'LiveRun',
-        name: 'Live agent runs',
-        agent: 'Engineer',
-      },
-      {
-        demo: 'DocReview',
-        name: 'Document review',
-        agent: 'Engineer',
-      },
-    ],
-    steps: [
-      'Sit with PMs and designers: what do people need to see while an agent runs?',
-      'Refine the Node.js API contracts and the events a run emits',
-      'React and TypeScript screens with shared components for web and desktop, live over WebSockets',
-      'Evaluation endpoints compare extracted data with what users expected',
-    ],
-    sketch:
-      "// live agent run (illustrative)\ntype RunEvent =\n  | { kind: 'step'; tool: string; ms: number }\n  | { kind: 'log'; line: string }\n \nsocket.on('run:event', (e: RunEvent) =>\n  timeline.append(e))\n \nverify(field, sourcePdf) // matches source",
+    title: 'Document Intelligence',
+    subline: 'Chat · Reducto parsing · bounding boxes · human eval',
+    caption:
+      'Darren built this flow end to end at Sema4.ai: the chat file drop, Reducto parsing, the bounding boxes and the eval panel, with React, TypeScript, FastAPI and evaluation endpoints. Rebuilt here as an illustration with a sample receipt; the real product belongs to Sema4.ai. Click any value to correct it.',
   },
   {
     id: 'partnrup',
@@ -69,26 +48,10 @@ export const companies: Company[] = [
     changed: 'PartnrUp became the product the company rebranded around.',
     stack: 'Vue 3 · Laravel 10 · TypeScript · monorepo',
     tagline: 'The company rebranded around it',
-    tiles: [
-      {
-        demo: 'Kanban',
-        name: 'Creator partnerships',
-        agent: 'Designer',
-      },
-      {
-        demo: 'VueMigration',
-        name: 'Angular 1 to Vue 3',
-        agent: 'Engineer',
-      },
-    ],
-    steps: [
-      'Work with the CEO to turn Canva concepts and workflow sketches into user flows',
-      'Requirements both teams can build from, plus API contracts for creators, brands and deals',
-      'The whole Vue 3 frontend in a monorepo, moving off Angular 1 and Laravel 4',
-      'Map existing social-media data in and mentor the junior engineers',
-    ],
-    sketch:
-      "// a partnership, end to end (illustrative)\ninterface Partnership {\n  brandId: string\n  creatorId: string\n  stage: 'discovered' | 'negotiating'\n       | 'delivered'\n}",
+    title: 'Creator Workspace',
+    subline: 'Sheet import · custom fields · saved views',
+    caption:
+      'Darren led the design and build of PartnrUp at gen.video: Airtable-style tables for creator partnerships, with sheet and handle imports, custom fields and saved views, so brands could track each creator’s stats, cost, product and contract in one place. Rebuilt here as an illustration with sample creators; the real product belongs to gen.video. Try switching views or clicking a status.',
   },
   {
     id: 'gray',
@@ -100,30 +63,14 @@ export const companies: Company[] = [
     changed: 'More than 4 million content items moved across 60+ stations.',
     stack: 'Data migration · stakeholder management',
     tagline: '4M+ items · 60+ stations',
-    tiles: [
-      {
-        demo: 'Stations',
-        name: 'Station migration',
-        agent: 'PM',
-      },
-      {
-        demo: 'Terminal',
-        name: 'Migration tooling',
-        agent: 'Engineer',
-      },
-    ],
-    steps: [
-      'With senior leadership: what moves, in what order, and when',
-      'Match each acquired station’s content to Gray’s systems',
-      'Two migration tools to move it safely',
-      'Station by station, until all 60+ were across',
-    ],
-    sketch:
-      '// migrate one station (illustrative)\nfor await (const item of source.items(station)) {\n  await target.upsert(mapItem(item))\n  progress.tick(station.id)\n}',
+    title: 'Station Migration',
+    subline: 'Laravel jobs + queues · ingest · convert · validate · import',
+    caption:
+      'Darren built this migration tool at Gray Television. Each acquired station got a kickoff sprint: Laravel jobs and queues pulled in every article, post and asset, converted the API data to the destination platform’s schema, checked it against the Washington Post’s API standards, and imported it. When a station failed, he tracked the error, shipped a fix and re-ran the jobs. Rebuilt here as an illustration with sample numbers; the real tool belongs to Gray Television. If a station fails, you can hit Re-run yourself.',
   },
   {
     id: 'edulence',
-    outcome: 'Help customers adopt software',
+    outcome: 'Ship sites and apps that agents actually use',
     co: 'Edulence',
     years: '2013 to 2015',
     goal: 'Get clients actually using the software day to day, not just licensing it.',
@@ -132,25 +79,9 @@ export const companies: Company[] = [
       'Account teams had a stronger case in renewal conversations, because clients were using what they paid for.',
     stack: 'Training · help desk · QA',
     tagline: 'Stronger renewal conversations',
-    tiles: [
-      {
-        demo: 'Adoption',
-        name: 'Client adoption',
-        agent: 'PM',
-      },
-      {
-        demo: 'Helpdesk',
-        name: 'Help desk',
-        agent: 'PM',
-      },
-    ],
-    steps: [
-      'Watch how each client actually works day to day',
-      'Adapt setup and training to fit that workflow',
-      'Training videos, PDF guides and a help desk',
-      'Support through launch, so renewals had a stronger case',
-    ],
-    sketch:
-      'Map the client’s current workflow\nConfigure the app to match\nRecord the training walkthrough\nOpen the help desk channel',
+    title: 'Agent Platform',
+    subline: 'WordPress agent sites · K2 knowledge base apps',
+    caption:
+      'At Edulence, Darren built WordPress sites and apps for the agents of large insurance companies, so each agent could go live with their own branded site and quote forms. He also ran custom knowledge base apps on K2, a build-your-own-app platform with forms, approval workflows and user management, an early take on today’s no-code tools. Edulence is no longer around, so this is an illustration with made-up names; the agent, agency and carrier are fictional. Try the role checkboxes.',
   },
 ]
