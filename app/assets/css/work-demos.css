@@ -3779,3 +3779,6 @@ html:not(.dark) :is(.edtab small, .edh, .edstep, .ednet span) {
 html:not(.dark) .edbtn:not(.ready):not(.press):not(.done) {
   color: #565a5f;
 }
+.dark .di-ph {
+  color: #979792;
+}
