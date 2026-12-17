@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { companies } from '../content/work.ts'
 import { site } from '../content/site.ts'
-import { samples, resumes } from '../content/darren-ai.ts'
+import { samples } from '../content/darren-ai.ts'
 
 const origin = 'https://darrenwhyte.com'
 const browser = await chromium.launch(
@@ -38,7 +38,7 @@ try {
     await page.goto(origin)
     await page.waitForFunction(() => document.querySelector('.cta.on'))
     assert.equal(await page.locator('h1').count(), 1)
-    assert.equal(await page.locator('.wtile').count(), 8)
+    assert.equal(await page.locator('.wg').count(), 4)
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
     const byName = (name, role = 'button') => page.getByRole(role, { name, exact: true })
     await byName('Dark mode').click()
@@ -56,38 +56,64 @@ try {
     await byName('Light mode').click()
     await byName('Work', 'link').click()
     await byName('Frontend').click()
-    await page.waitForFunction(() => document.querySelectorAll('.wtile').length === 4)
+    assert.equal(await page.locator('.wg:visible').count(), 2)
     await byName('All work').click()
-    await page.waitForFunction(() => document.querySelectorAll('.wtile').length === 8)
-    await byName('Show Document review').click()
-    assert.equal(await byName('Show Document review').getAttribute('aria-pressed'), 'true')
-    for (const c of companies) {
-      const tile = byName(c.tiles[0].name + ' Case study')
-      await tile.click()
-      await page.locator('.wdet').getByText(c.outcome, { exact: true }).waitFor()
-      if (c.id === 'sema4') {
-        await byName('Code', 'tab').click()
-        await byName('Run').click()
-        await byName('Run again').waitFor()
-        await byName('Board', 'tab').click()
-      }
-      const note = page.locator('.note').first()
-      await note.click()
-      assert.equal(await note.getAttribute('aria-pressed'), 'true')
-      await byName('Tidy up').click()
-      assert.equal(await note.getAttribute('aria-pressed'), 'false')
-      await byName('Close case study').click()
-      assert.ok(await tile.evaluate((el) => el === document.activeElement))
+    assert.equal(await page.locator('.wg:visible').count(), 4)
+    const states = ['.di.p-split', '.pucard', '.gr.ph-done', '.ed.tab2']
+    for (const [index, company] of companies.entries()) {
+      const demo = page.locator('#demo-' + company.id)
+      await demo.getByRole('button', { name: 'Replay' }).click()
+      await demo.locator(states[index]).first().waitFor()
     }
+    const receipt = page.locator('#demo-sema4')
+    await receipt.getByRole('button', { name: /Edit tax, currently 1.34/ }).click()
+    await receipt.locator('.drin').fill('1.35')
+    await receipt.locator('.drin').press('Enter')
+    await receipt.getByRole('button', { name: 'Send to evals' }).click()
+    await receipt.getByRole('button', { name: /Saved as eval labels/ }).waitFor()
+    const creator = page.locator('#demo-partnrup')
+    if (width === 390) await creator.getByRole('button', { name: 'Views', exact: true }).click()
+    await creator.getByRole('button', { name: 'Contracts pending' }).click()
+    assert.equal(await creator.locator('.pucard').count(), 0)
+    const platform = page.locator('#demo-edulence')
+    await platform.getByRole('button', { name: /Agent sites/ }).click()
+    await platform.locator('.ed.tab1').waitFor()
+
     await byName('See how I fit your role', 'link').click()
     await page.waitForFunction(() => document.activeElement?.id === 'role')
     for (const [i, label] of Object.keys(samples).entries()) {
       await byName(label).click()
       await page.locator('#role').press('Enter')
-      const pdf = await byName('Get my résumé', 'link').getAttribute('href')
-      assert.ok(pdf.endsWith(Object.values(resumes)[i] + '.pdf') && existsSync('public' + pdf))
-      if (i === 2) await page.getByText(site.handoff).waitFor()
-      await byName('Start over').click()
+      const report = page.getByRole('dialog', { name: 'Darren AI fit report' })
+      await report.getByText('Fit summary').waitFor()
+      assert.equal(await report.locator('.frrow').count(), i === 2 ? 2 : 4)
+      if (i === 2) {
+        await report.getByText(/Parts of this role go beyond/).waitFor()
+        assert.equal(await report.getByRole('link', { name: 'Get my résumé' }).count(), 0)
+      } else {
+        assert.equal(
+          await report.getByRole('link', { name: 'Get my résumé' }).getAttribute('href'),
+          '/api/resume',
+        )
+      }
+      if (i === 0) {
+        await report.getByRole('button', { name: 'Contact Darren' }).click()
+        const drawer = page.locator('.frdrawer')
+        await drawer.waitFor()
+        assert.ok(await drawer.getByRole('checkbox').isChecked())
+        assert.match(await drawer.getByLabel('Message').inputValue(), /your fit report caught my eye/)
+        await page.keyboard.press('Escape')
+        await drawer.waitFor({ state: 'detached' })
+        await page.keyboard.press('Escape')
+        await byName('Open report').click()
+        await byName('Edit role').click()
+        assert.equal(await page.locator('#role').inputValue(), samples[label])
+        await page.locator('#role').press('Enter')
+        await report.locator('.frcard').first().click()
+        assert.equal(await page.evaluate(() => document.activeElement?.id), 'demo-sema4')
+      }
+      const reset = i === 0 ? page.locator('.frbar') : report
+      await reset.getByRole('button', { name: 'Start over', exact: true }).click()
     }
     await byName('Contact', 'link').click()
     await page.waitForFunction(() => document.activeElement?.name === 'name')
