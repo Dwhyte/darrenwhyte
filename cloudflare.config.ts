@@ -9,6 +9,7 @@ export default defineConfig({
     assets: { htmlHandling: 'drop-trailing-slash' },
     env: {
       ASSETS: bindings.assets(),
+      RESUME_BUCKET: bindings.r2({ name: 'darrenwhytesite' }),
       CONTACT_LIMIT: bindings.rateLimit({ namespace: '1001', simple: { limit: 4, period: 60 } }),
     },
     observability: { enabled: true, traces: { enabled: true } },

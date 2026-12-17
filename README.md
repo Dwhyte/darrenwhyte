@@ -1,6 +1,6 @@
 # Darren Whyte
 
-The personal site for [darrenwhyte.com](https://darrenwhyte.com). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The only application API is the Resend contact endpoint.
+The personal site for [darrenwhyte.com](https://darrenwhyte.com). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The Worker handles Resend contact requests and streams the résumé from R2.
 
 ## Development
 
@@ -19,11 +19,11 @@ Darren AI is a local demo. The browser matches example keywords to three approve
 
 - `content/site.ts` contains the main copy and profile links.
 - `content/work.ts` supplies companies, filters, outcomes, demo captions and case studies. The four interactive demos live in `app/components/work/demos`.
-- `content/darren-ai.ts` holds the samples, verified stories, matching rules and résumé mapping.
+- `content/darren-ai.ts` holds the samples, verified stories, matching rules.
 - `content/evie.ts` and `content/logos.ts` specify screen order and logo links.
 - `app/assets/css/main.css` defines the theme, motion and effects. The original reference and asset map are in `docs/darrenjevon-handoff 2`.
 
-Generated assets are checked in so a normal build needs no browser. Run `pnpm exec playwright install chromium` once, then `pnpm assets` after editing the source copy. This regenerates the five social cards, three one-page résumé drafts, Apple touch icon, responsive portraits, Geist webfonts and `llms.txt`. To use installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome`. If replacing the drafts with approved PDFs, remove the résumé generation loop in `scripts/assets.mjs` to preserve the new files.
+Generated assets are checked in so a normal build needs no browser. Run `pnpm exec playwright install chromium` once, then `pnpm assets` after editing the source copy. This regenerates the five social cards, Apple touch icon, responsive portraits, Geist webfonts and `llms.txt`. To use installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome`.
 
 ## Local verification
 
@@ -55,6 +55,10 @@ Copy the public settings in `.env.example` into a local `.env` before building. 
 
 The handler checks the request schema and honeypot, verifies the Turnstile hostname and `contact` action, then uses the `CONTACT_LIMIT` binding for four requests per IP per minute. It sends plain text with the visitor’s email as Reply-To. Success requires a Resend message ID.
 
+## Résumé
+
+The Fit Report downloads the PDF through `/api/resume`. The Worker reads `Darren Whyte 2026 Resume.pdf` from the private `darrenwhytesite` bucket. Upload a replacement under the same key to update the download.
+
 ## Release
 
 The Worker name is set in `cloudflare.config.ts`. Sign in to the correct account with `pnpm exec cf auth login` and confirm it using `pnpm exec cf auth whoami`. For a release, set the public build settings above, then build and deploy the prebuilt output.
@@ -66,6 +70,6 @@ pnpm exec cf deploy --prebuilt
 
 The deployment attaches darrenwhyte.com and www.darrenwhyte.com to the Worker. The domain must be in the same Cloudflare account. To enable contact delivery, configure the secrets on the Worker or supply them with `cf deploy --prebuilt --secrets-file <path>`. Include the Turnstile site key in the public build settings. The portfolio can deploy before these values are configured, and the contact form directs visitors to LinkedIn until email is available.
 
-Before launch, review the three résumé drafts, and verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+Before launch, verify delivery to the intended inbox. After deployment, check mobile Lighthouse and structured data, then submit `https://darrenwhyte.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 The site uses the Latin subset of Paper Mono. The original WOFF2 and OFL are in `public/fonts`. To refresh the subset with FontTools, run `pyftsubset public/fonts/PaperMono-Regular.woff2 --unicodes="U+0020-007E,U+00A0-00FF,U+2000-206F,U+2190-21FF,U+2600-26FF,U+2700-27BF" --flavor=woff2 --output-file=public/fonts/PaperMono-Latin.woff2`.

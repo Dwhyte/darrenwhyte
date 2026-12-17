@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { companies, needs, storyCards, demoCards, type DemoId } from '~~/content/fit-report'
-import { resumes, type Answer } from '~~/content/darren-ai'
+import type { Answer } from '~~/content/darren-ai'
 
 const props = defineProps<{
   role: string
@@ -14,7 +14,6 @@ const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const drawer = ref(false)
 let drawerTrigger: HTMLElement | null = null
 const rolePreview = computed(() => (props.role.length > 420 ? props.role.slice(0, 420) + '…' : props.role))
-const pdfUrl = computed(() => '/resume/Darren-Whyte-Resume-' + resumes[props.story.storyId] + '.pdf')
 const description = computed(() => props.role.toLowerCase())
 const rows = computed(() =>
   needs[props.story.storyId].map((row, i) => ({
@@ -98,7 +97,7 @@ onMounted(() => {
           <button type="button" class="frlink" @click="edit(false)">Edit role</button>
           <div class="fracts">
             <template v-if="story.storyId !== 'H'"
-              ><a class="frbtn pri" :href="pdfUrl" download>Get my r&#233;sum&#233;</a></template
+              ><a class="frbtn pri" href="/api/resume" download>Get my r&#233;sum&#233;</a></template
             ><button type="button" class="frbtn" @click="openDrawer">Contact Darren</button
             ><button type="button" class="frlink" @click="edit(true)">Start over</button>
           </div>

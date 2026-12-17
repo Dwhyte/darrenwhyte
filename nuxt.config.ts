@@ -34,6 +34,9 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/**': { prerender: true },
+    '/resume/Darren-Whyte-Resume-AI-Product.pdf': { prerender: false, redirect: '/api/resume' },
+    '/resume/Darren-Whyte-Resume-Product-Engineer.pdf': { prerender: false, redirect: '/api/resume' },
+    '/resume/Darren-Whyte-Resume-General.pdf': { prerender: false, redirect: '/api/resume' },
     '/api/**': { prerender: false, headers: { 'cache-control': 'no-store' } },
   },
   app: {

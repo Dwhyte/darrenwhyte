@@ -3,9 +3,8 @@ import { chromium } from 'playwright'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { site } from '../content/site.ts'
 import { companies } from '../content/work.ts'
-import { stories, resumes } from '../content/darren-ai.ts'
 
-for (const dir of ['og', 'resume', 'fonts']) mkdirSync('public/' + dir, { recursive: true })
+for (const dir of ['og', 'fonts']) mkdirSync('public/' + dir, { recursive: true })
 for (const style of ['normal', 'italic']) {
   const name = 'geist-latin-wght-' + style + '.woff2'
   copyFileSync('node_modules/@fontsource-variable/geist/files/' + name, 'public/fonts/' + name)
@@ -71,32 +70,6 @@ try {
     path: 'public/apple-touch-icon.png',
     clip: { x: 0, y: 0, width: 180, height: 180 },
   })
-  for (const [key, story] of Object.entries(stories)) {
-    await render(
-      `@page{size:letter;margin:0}body{padding:54px 62px;color:#191919;font-size:14px;line-height:1.45}
-   h1{font-size:45px;margin-bottom:9px}header{display:flex;align-items:center;justify-content:space-between}
-   nav{text-align:right;line-height:1.65}small{font-size:12px}
-   .summary{font-size:17px;line-height:1.45;margin:28px 0 14px;letter-spacing:-.012em}
-   .tech{color:#2b4bff;font-size:13px;margin-bottom:26px}
-   article{border-top:1px solid #dededb;padding:17px 0}
-   h2{font-size:21px;letter-spacing:-.025em;margin-bottom:8px}
-   article small{float:right;margin-top:3px}
-   article p+p{margin-top:5px;color:#555}
-   `,
-      `<header><div><h1>Darren J Whyte</h1><small>Product engineer · Fort Lauderdale, FL</small></div>
-   <nav><a href="https://darrenwhyte.com/">darrenwhyte.com</a><br><a href="${site.linkedin}">LinkedIn ↗</a> · <a href="${site.github}">GitHub ↗</a></nav></header>
-   <p class="summary">${escape(key === 'H' ? site.intro : story.lead)}</p><p class="tech">${story.technologies.join(' · ')}</p>
-   ${companies.map((c) => `<article><small>${c.years}</small><h2>${escape(c.co)}</h2><p>${escape(c.did)}</p><p>${escape(c.changed)}</p></article>`).join('')}`,
-    )
-    if (await page.evaluate(() => document.body.getBoundingClientRect().height > 1056))
-      throw new Error('Resume overflow: ' + key)
-    await page.pdf({
-      path: 'public/resume/Darren-Whyte-Resume-' + resumes[key] + '.pdf',
-      preferCSSPageSize: true,
-      printBackground: true,
-      tagged: true,
-    })
-  }
 } finally {
   await browser.close()
 }

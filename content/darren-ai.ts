@@ -92,4 +92,3 @@ export function pick(role: string): Answer {
     return stories.H
   return /\b(ai|agents?|llm|ml|observability|genai|rag)\b/i.test(role) ? stories.A : stories.B
 }
-export const resumes = { A: 'AI-Product', B: 'Product-Engineer', H: 'General' }
