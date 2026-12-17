@@ -44,6 +44,17 @@ try {
     assert.equal(await page.locator('.wg').count(), 4)
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
     const byName = (name, role = 'button') => page.getByRole(role, { name, exact: true })
+    const dockOpacity = () => page.locator('.dock').evaluate((el) => Number(getComputedStyle(el).opacity))
+    // On a phone the dock stays out of the hero until the visitor scrolls, then it stays.
+    async function reveal() {
+      if (width !== 390) return
+      assert.equal(await dockOpacity(), 0)
+      await page.mouse.wheel(0, 240)
+      await page.locator('.dock.dock-in').waitFor()
+      await page.evaluate(() => scrollTo(0, 0))
+      assert.equal(await dockOpacity(), 1)
+    }
+    await reveal()
     // The dock's compact toggle replaces the inline switch on narrow screens.
     const theme = (mode) =>
       byName(width === 390 ? 'Switch to ' + mode.toLowerCase() + ' mode' : mode + ' mode')
@@ -51,6 +62,7 @@ try {
     await page.waitForSelector('html.dark')
     await page.reload()
     await page.waitForSelector('html.dark')
+    await reveal()
     async function audit() {
       await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
       const issues = await page.evaluate(async () =>

@@ -2668,9 +2668,29 @@ mark {
   background: color-mix(in srgb, var(--color-link) 18%, transparent);
   color: inherit;
 }
+.dock {
+  translate: -50% 0;
+}
 .dock-link[aria-current] {
   color: var(--color-fg);
   background: var(--color-surface);
+}
+/* A phone has little room above the fold, so the dock rises in on the first scroll. */
+@media (max-width: 760px) {
+  .js .dock {
+    opacity: 0;
+    translate: -50% 14px;
+    pointer-events: none;
+    transition:
+      opacity 0.45s var(--ease-glide),
+      translate 0.45s var(--ease-glide);
+  }
+  .js .dock.dock-in,
+  .js .dock:focus-within {
+    opacity: 1;
+    translate: -50% 0;
+    pointer-events: auto;
+  }
 }
 @media (max-width: 460px) {
   .dock {
