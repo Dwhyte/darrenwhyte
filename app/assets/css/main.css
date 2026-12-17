@@ -2486,13 +2486,7 @@ html:not(.dark) .thb-l svg {
   }
   .thsw {
     top: 20px;
-    right: var(--gutter);
-  }
-  .hero h1 {
-    max-width: calc(100vw - 150px);
-  }
-  .hero .portrait {
-    margin-top: 48px;
+    right: 20px;
   }
 }
 .paused *,

@@ -18,7 +18,7 @@ const action = useState('composerAction', () => 'idle')
     <ThemeSwitch />
     <div ref="root" class="hero relative max-w-[1060px]">
       <h1 id="name" class="in text-[20px] leading-[1.3] font-medium tracking-[-.02em]">{{ site.name }}</h1>
-      <p class="in mt-0.5 max-[760px]:mt-3 font-mono text-[13px] text-fg-4">{{ site.meta }}</p>
+      <p class="in mt-0.5 font-mono text-[13px] text-fg-4">{{ site.meta }}</p>
       <PortraitCard />
       <div class="relative z-10">
         <p class="hdin mb-[58px] text-[clamp(40px,6vw,86px)] leading-[1.02] tracking-[-.045em] font-medium">
