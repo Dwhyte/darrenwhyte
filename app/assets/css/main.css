@@ -2773,24 +2773,6 @@ mark {
     margin-top: 54px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ink-stroke {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw linear forwards;
-  }
-  .portrait-ink {
-    animation: unmask 1.6s step-end both;
-  }
-  @keyframes unmask {
-    from {
-      mask: url(#portrait-reveal);
-    }
-    to {
-      mask: none;
-    }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .wdemo * {
     animation: none !important;
