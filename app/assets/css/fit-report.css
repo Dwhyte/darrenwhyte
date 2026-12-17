@@ -2,7 +2,7 @@
   --bg: #fafaf8;
   --fg: #111;
   --mut: #4a4a4a;
-  --sub: #8a8a8a;
+  --sub: #6f6f6f;
   --line: #e8e8e4;
   --card: #fff;
   --acc: #2b4bff;
@@ -20,7 +20,7 @@
   --bg: #0f0f10;
   --fg: #ededea;
   --mut: #bdbdb8;
-  --sub: #7a7a7d;
+  --sub: #89898d;
   --line: #242426;
   --card: #161617;
   --acc: #8ea0ff;
@@ -590,7 +590,7 @@
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .frsh span:last-child {
+  .frsh:not(.one) span:last-child {
     display: none;
   }
   .frts {
