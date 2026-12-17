@@ -2766,9 +2766,6 @@ mark {
   color: var(--color-link);
 }
 @media (max-width: 760px) {
-  .hsel {
-    display: none;
-  }
   .hero .word.italic {
     color: var(--color-link);
   }
