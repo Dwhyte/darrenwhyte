@@ -44,10 +44,10 @@ const action = useState('composerAction', () => 'idle')
               </span>
               <span class="word" :class="{ 'italic text-link': s.italic }">love</span>
               <span
-                class="htool absolute -left-[10px] top-[calc(100%+14px)] flex items-center gap-1 rounded-[10px] bg-[#111] px-2 py-1.5 font-mono text-[13px] leading-none tracking-normal text-[#e8e8e8] shadow-xl"
+                class="htool absolute top-[calc(100%+14px)] flex items-center gap-1 rounded-[10px] bg-[#111] px-2 py-1.5 font-mono text-[13px] leading-none tracking-normal text-[#e8e8e8] shadow-xl"
                 :class="{ on: s.toolbar }"
               >
-                <span class="mr-1 border-r border-[#333] px-2 py-1.5">Semibold ⌃</span
+                <span class="mr-1 border-r border-[#333] px-2 py-1.5 max-[760px]:hidden">Semibold ⌃</span
                 ><span class="tbi">B</span><span class="tbi tbi-on italic" :class="{ on: s.italic }">I</span
                 ><span class="tbi underline">U</span><span class="tbi line-through">S</span>
               </span></span

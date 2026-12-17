@@ -60,17 +60,17 @@ useHead({
               class="cons"
               pathLength="1"
               d="M262 6 C 312 6 352 62 352 150 C 352 236 312 296 262 296 C 212 296 172 236 172 150 C 172 62 212 6 262 6"
-              style="animation-delay: 2.4s"
+              style="animation-delay: 1.7s"
             />
-            <path class="cons" pathLength="1" d="M264 -4 L 258 312" style="animation-delay: 2.84s" />
-            <path class="cons" pathLength="1" d="M150 143 L 372 141" style="animation-delay: 3.1s" />
-            <path class="cons" pathLength="1" d="M210 200 L 312 199" style="animation-delay: 3.36s" />
-            <path class="cons" pathLength="1" d="M214 238 L 308 237" style="animation-delay: 3.54s" />
+            <path class="cons" pathLength="1" d="M264 -4 L 258 312" style="animation-delay: 2.14s" />
+            <path class="cons" pathLength="1" d="M150 143 L 372 141" style="animation-delay: 2.4s" />
+            <path class="cons" pathLength="1" d="M210 200 L 312 199" style="animation-delay: 2.66s" />
+            <path class="cons" pathLength="1" d="M214 238 L 308 237" style="animation-delay: 2.84s" />
             <path
               class="cons"
               pathLength="1"
               d="M30 312 C 140 278 380 278 450 316"
-              style="animation-delay: 3.8s"
+              style="animation-delay: 3.1s"
             />
           </g>
         </svg>

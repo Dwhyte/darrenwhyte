@@ -23,16 +23,26 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
     const r = el.getBoundingClientRect(),
       end = rect('.end'),
       love = rect('.love'),
+      toolbar = rect('.htool'),
       italic = rect('.tbi-on'),
       cta = rect('.cta'),
+      portrait = rect('.portrait'),
       paragraph = rect('.intro-copy')
     const edge = innerWidth - r.left - 166
+    // Where the format bar cannot hang off the edited word, it falls back to the column edge.
+    const tx = love.left - 10 + toolbar.width <= innerWidth - 12 ? -10 : r.left - love.left
+    // Narrow screens have no room beside the headline, so the engineer waits in the portrait column.
+    const beside = end.right - r.left + 10
+    const crowded = innerWidth <= 760 || beside > edge
     const pos = {
-      ex: Math.min(edge, end.right - r.left + 10),
-      ey: end.top - r.top + end.height * 0.62 - (innerWidth < 850 ? 10 : 0),
-      lx: love.left - r.left + love.width * 0.55,
+      tx,
+      ex: crowded ? edge : beside,
+      ey: crowded
+        ? portrait.top - r.top + 56
+        : end.top - r.top + end.height * 0.62 - (innerWidth < 850 ? 10 : 0),
+      lx: Math.min(edge, love.left - r.left + love.width * 0.55),
       ly: love.top - r.top + love.height * 0.45,
-      ix: italic.left - r.left + italic.width / 2,
+      ix: Math.min(edge, love.left + tx + italic.left - toolbar.left - r.left + italic.width / 2),
       iy: italic.top - r.top + italic.height / 2,
       cx: cta.left - r.left + cta.width * 0.6,
       cy: cta.top - r.top + cta.height * 0.5,
