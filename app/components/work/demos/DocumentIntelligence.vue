@@ -847,21 +847,13 @@ const dr = computed(() => {
                         @blur="dr.onBlur"
                         :aria-label="'Correct ' + f.key" /></template
                     ><template v-if="f.view"
-                      ><button
-                        type="button"
-                        class="drval"
-                        @click="f.edit"
-                        :aria-label="
-                          'Edit ' +
-                          f.key +
-                          ', currently ' +
-                          f.value +
-                          (f.was ? ' (previously ' + f.orig + ')' : '')
-                        "
-                      >
+                      ><button type="button" class="drval" @click="f.edit">
+                        <span class="sr-only">Edit {{ f.key }}, currently </span>
                         {{ f.value
                         }}<template v-if="f.was"
-                          ><span class="drwas">{{ f.orig }}</span></template
+                          ><span class="drwas"
+                            ><span class="sr-only">Previously </span>{{ f.orig }}</span
+                          ></template
                         >
                       </button></template
                     ></span

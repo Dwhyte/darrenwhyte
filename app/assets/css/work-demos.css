@@ -2676,7 +2676,7 @@
 .edtab small {
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 10px;
-  color: #8c8f94;
+  color: #65696e;
   margin-left: 4px;
 }
 .edtab.on {
@@ -2715,7 +2715,7 @@
 .edh {
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 10.5px;
-  color: #8c8f94;
+  color: #65696e;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 8px;
@@ -2855,7 +2855,7 @@
   justify-content: space-between;
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 11px;
-  color: #8c8f94;
+  color: #65696e;
   border-top: 1px solid #f0f0f1;
   padding-top: 9px;
 }
@@ -3101,7 +3101,7 @@
   display: block;
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 10px;
-  color: #8c8f94;
+  color: #65696e;
 }
 .edcall {
   margin-left: auto;
@@ -3135,7 +3135,7 @@
   display: block;
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 10px;
-  color: #8c8f94;
+  color: #65696e;
   margin-top: 2px;
 }
 .edart.new {
@@ -3144,7 +3144,7 @@
   animation: dipop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 .edart.new small {
-  color: #00a32a;
+  color: #147531;
 }
 .edmid {
   flex: 1 1 auto;
@@ -3216,7 +3216,7 @@
   transition: color 0.3s;
 }
 .edwho.ok {
-  color: #00a32a;
+  color: #147531;
 }
 .edroles {
   flex: 0 0 280px;
@@ -3231,7 +3231,7 @@
 .edrt {
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 9.5px;
-  color: #8c8f94;
+  color: #65696e;
   padding-bottom: 6px;
 }
 .edrr {
@@ -3247,7 +3247,7 @@
   display: block;
   font-family: 'Paper Mono', ui-monospace, monospace;
   font-size: 10px;
-  color: #8c8f94;
+  color: #65696e;
 }
 .edck {
   width: 18px;
@@ -3781,4 +3781,8 @@ html:not(.dark) .edbtn:not(.ready):not(.press):not(.done) {
 }
 .dark .di-ph {
   color: #979792;
+}
+
+.pust {
+  color: #fff;
 }
