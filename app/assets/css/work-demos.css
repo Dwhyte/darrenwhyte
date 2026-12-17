@@ -1923,7 +1923,7 @@
   text-overflow: ellipsis;
 }
 .gr .grcmd {
-  color: #7c8390;
+  color: #656c78;
 }
 .gr.typed .grcmd {
   color: #15803d;
@@ -3746,7 +3746,7 @@
 .dark .grdma,
 .dark .grof,
 .dark .grhash,
-.dark .grcmd,
+.dark .gr .grcmd,
 .dark .edtab small,
 .dark .edh,
 .dark .edstep,
