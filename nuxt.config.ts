@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { companies } from './content/work'
+import { resume } from './content/site'
 
 const production = process.env.SITE_ENV === 'production'
 const routes = ['/', ...companies.map((c) => '/work/' + c.id)]
@@ -34,9 +35,12 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/**': { prerender: true },
-    '/resume/Darren-Whyte-Resume-AI-Product.pdf': { prerender: false, redirect: '/api/resume' },
-    '/resume/Darren-Whyte-Resume-Product-Engineer.pdf': { prerender: false, redirect: '/api/resume' },
-    '/resume/Darren-Whyte-Resume-General.pdf': { prerender: false, redirect: '/api/resume' },
+    ...Object.fromEntries(
+      ['AI-Product', 'Product-Engineer', 'General'].map((name) => [
+        '/resume/Darren-Whyte-Resume-' + name + '.pdf',
+        { prerender: false, redirect: resume.href },
+      ]),
+    ),
     '/api/**': { prerender: false, headers: { 'cache-control': 'no-store' } },
   },
   app: {

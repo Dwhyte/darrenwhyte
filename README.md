@@ -1,6 +1,6 @@
 # Darren Whyte
 
-The personal site for [darrenwhyte.com](https://darrenwhyte.com). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The Worker handles Resend contact requests and streams the résumé from R2.
+The personal site for [darrenwhyte.com](https://darrenwhyte.com). Nuxt 4 prerenders the home page and four case studies. Tailwind CSS 4 runs through its [official Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/nuxt). The Worker handles Resend contact requests.
 
 ## Development
 
@@ -57,7 +57,7 @@ The handler checks the request schema and honeypot, verifies the Turnstile hostn
 
 ## Résumé
 
-The Fit Report downloads the PDF through `/api/resume`. The Worker reads `Darren Whyte 2026 Resume.pdf` from the private `darrenwhytesite` bucket. Upload a replacement under the same key to update the download.
+The Fit Report links straight to `public/resume/Darren-Whyte-Resume.pdf`, which ships with the site. `content/site.ts` holds the path and the filename visitors save it under. To update the résumé, replace that file and deploy. The three older `/resume/Darren-Whyte-Resume-*.pdf` paths redirect to it.
 
 ## Release
 

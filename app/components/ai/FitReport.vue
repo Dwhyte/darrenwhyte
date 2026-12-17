@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { companies, needs, storyCards, demoCards, type DemoId } from '~~/content/fit-report'
 import type { Answer } from '~~/content/darren-ai'
+import { resume } from '~~/content/site'
 
 const props = defineProps<{
   role: string
@@ -97,7 +98,9 @@ onMounted(() => {
           <button type="button" class="frlink" @click="edit(false)">Edit role</button>
           <div class="fracts">
             <template v-if="story.storyId !== 'H'"
-              ><a class="frbtn pri" href="/api/resume" download>Get my r&#233;sum&#233;</a></template
+              ><a class="frbtn pri" :href="resume.href" :download="resume.name"
+                >Get my r&#233;sum&#233;</a
+              ></template
             ><button type="button" class="frbtn" @click="openDrawer">Contact Darren</button
             ><button type="button" class="frlink" @click="edit(true)">Start over</button>
           </div>

@@ -4,6 +4,7 @@ import { chromium } from 'playwright'
 import { companies } from '../content/work.ts'
 import { site } from '../content/site.ts'
 import { samples } from '../content/darren-ai.ts'
+import { resume } from '../content/site.ts'
 
 const origin = 'https://darrenwhyte.com'
 const browser = await chromium.launch(
@@ -33,6 +34,8 @@ try {
       if (!existsSync(file)) throw new Error('Missing asset: ' + file)
       await route.fulfill({ path: file })
     })
+    const pdf = readFileSync('.output/public' + resume.href)
+    assert.ok(pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) && pdf.length > 10000)
     const home = readFileSync('.output/public/index.html', 'utf8')
     assert.ok(home.includes(site.headline) && home.includes(site.intro + site.experience))
     await page.goto(origin)
@@ -94,10 +97,9 @@ try {
         await report.getByText(/Parts of this role go beyond/).waitFor()
         assert.equal(await report.getByRole('link', { name: 'Get my résumé' }).count(), 0)
       } else {
-        assert.equal(
-          await report.getByRole('link', { name: 'Get my résumé' }).getAttribute('href'),
-          '/api/resume',
-        )
+        const link = report.getByRole('link', { name: 'Get my résumé' })
+        assert.equal(await link.getAttribute('href'), resume.href)
+        assert.equal(await link.getAttribute('download'), resume.name)
       }
       if (i === 0) {
         await report.getByRole('button', { name: 'Contact Darren' }).click()

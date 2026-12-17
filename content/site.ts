@@ -1,3 +1,8 @@
+export const resume = {
+  href: '/resume/Darren-Whyte-Resume.pdf',
+  name: 'Darren Whyte 2026 Resume.pdf',
+}
+
 export const site = {
   name: "Hi, I'm Darren Whyte.",
   meta: 'Product engineer · Fort Lauderdale, FL',
