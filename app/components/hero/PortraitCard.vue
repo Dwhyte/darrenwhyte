@@ -11,9 +11,9 @@ useHead({
         class="pbox absolute left-0 top-0 size-0 rounded-md border-[1.5px] border-pm bg-pm/10"
         aria-hidden="true"
       />
-      <div class="pt relative px-[10px] pt-4 pb-1">
+      <div class="pt relative px-[10px] pt-4 pb-1 dark:p-0">
         <img
-          class="relative w-full"
+          class="portrait-ink relative w-full dark:hidden"
           src="/images/portrait-ink.png"
           :srcset="srcset"
           alt="Ink portrait of Darren Whyte, drawn over his photo"
@@ -22,8 +22,16 @@ useHead({
           fetchpriority="high"
           draggable="false"
         />
+        <img
+          class="relative hidden w-full rounded-[24px] dark:block"
+          src="/images/darren.webp"
+          alt="Darren Whyte"
+          width="465"
+          height="465"
+          draggable="false"
+        />
         <svg
-          class="absolute top-3 left-[10px] w-[140px] overflow-visible"
+          class="absolute top-3 left-[10px] w-[140px] overflow-visible dark:hidden"
           viewBox="0 -14 465 480"
           fill="none"
           aria-hidden="true"

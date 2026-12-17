@@ -2779,7 +2779,7 @@ mark {
     stroke-dashoffset: 1;
     animation: draw linear forwards;
   }
-  .portrait img {
+  .portrait-ink {
     animation: unmask 1.6s step-end both;
   }
   @keyframes unmask {
