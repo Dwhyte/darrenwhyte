@@ -41,7 +41,10 @@ try {
     assert.equal(await page.locator('.wg').count(), 4)
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
     const byName = (name, role = 'button') => page.getByRole(role, { name, exact: true })
-    await byName('Dark mode').click()
+    // The dock's compact toggle replaces the inline switch on narrow screens.
+    const theme = (mode) =>
+      byName(width === 390 ? 'Switch to ' + mode.toLowerCase() + ' mode' : mode + ' mode')
+    await theme('Dark').click()
     await page.waitForSelector('html.dark')
     await page.reload()
     await page.waitForSelector('html.dark')
@@ -53,7 +56,7 @@ try {
       assert.deepEqual(issues, [])
     }
     if (width === 1440) await audit()
-    await byName('Light mode').click()
+    await theme('Light').click()
     await byName('Work', 'link').click()
     await byName('Frontend').click()
     assert.equal(await page.locator('.wg:visible').count(), 2)

@@ -1353,8 +1353,7 @@ html:not(.dark) .thb-l svg {
 }
 @media (max-width: 760px) {
   .thsw {
-    top: 20px;
-    right: 20px;
+    display: none;
   }
 }
 
@@ -2484,10 +2483,6 @@ html:not(.dark) .thb-l svg {
     --pm-x: min(185px, 100vw - 172px);
     --pm-y: -36px;
     --agtmid: 52%;
-  }
-  .thsw {
-    top: 20px;
-    right: 20px;
   }
 }
 .paused *,
