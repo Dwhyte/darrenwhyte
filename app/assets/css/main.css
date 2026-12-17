@@ -1354,28 +1354,29 @@ html:not(.dark) .thb-l svg {
 }
 
 .gm {
+  --gmtop: #0e0e0e;
   position: relative;
   overflow: hidden;
   background: #0a0a0c;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-bg) 100%, #0a0a0c) 0%,
-    color-mix(in srgb, var(--color-bg) 99.8%, #0a0a0c) 2.1%,
-    color-mix(in srgb, var(--color-bg) 98.4%, #0a0a0c) 4.2%,
-    color-mix(in srgb, var(--color-bg) 95.1%, #0a0a0c) 6.4%,
-    color-mix(in srgb, var(--color-bg) 89.6%, #0a0a0c) 8.5%,
-    color-mix(in srgb, var(--color-bg) 82%, #0a0a0c) 10.6%,
-    color-mix(in srgb, var(--color-bg) 72.5%, #0a0a0c) 12.8%,
-    color-mix(in srgb, var(--color-bg) 61.6%, #0a0a0c) 14.9%,
-    color-mix(in srgb, var(--color-bg) 50%, #0a0a0c) 17%,
-    color-mix(in srgb, var(--color-bg) 38.4%, #0a0a0c) 19.1%,
-    color-mix(in srgb, var(--color-bg) 27.5%, #0a0a0c) 21.2%,
-    color-mix(in srgb, var(--color-bg) 18%, #0a0a0c) 23.4%,
-    color-mix(in srgb, var(--color-bg) 10.4%, #0a0a0c) 25.5%,
-    color-mix(in srgb, var(--color-bg) 4.9%, #0a0a0c) 27.6%,
-    color-mix(in srgb, var(--color-bg) 1.6%, #0a0a0c) 29.8%,
-    color-mix(in srgb, var(--color-bg) 0.2%, #0a0a0c) 31.9%,
-    color-mix(in srgb, var(--color-bg) 0%, #0a0a0c) 34%,
+    color-mix(in srgb, var(--gmtop) 100%, #0a0a0c) 0%,
+    color-mix(in srgb, var(--gmtop) 99.8%, #0a0a0c) 2.1%,
+    color-mix(in srgb, var(--gmtop) 98.4%, #0a0a0c) 4.2%,
+    color-mix(in srgb, var(--gmtop) 95.1%, #0a0a0c) 6.4%,
+    color-mix(in srgb, var(--gmtop) 89.6%, #0a0a0c) 8.5%,
+    color-mix(in srgb, var(--gmtop) 82%, #0a0a0c) 10.6%,
+    color-mix(in srgb, var(--gmtop) 72.5%, #0a0a0c) 12.8%,
+    color-mix(in srgb, var(--gmtop) 61.6%, #0a0a0c) 14.9%,
+    color-mix(in srgb, var(--gmtop) 50%, #0a0a0c) 17%,
+    color-mix(in srgb, var(--gmtop) 38.4%, #0a0a0c) 19.1%,
+    color-mix(in srgb, var(--gmtop) 27.5%, #0a0a0c) 21.2%,
+    color-mix(in srgb, var(--gmtop) 18%, #0a0a0c) 23.4%,
+    color-mix(in srgb, var(--gmtop) 10.4%, #0a0a0c) 25.5%,
+    color-mix(in srgb, var(--gmtop) 4.9%, #0a0a0c) 27.6%,
+    color-mix(in srgb, var(--gmtop) 1.6%, #0a0a0c) 29.8%,
+    color-mix(in srgb, var(--gmtop) 0.2%, #0a0a0c) 31.9%,
+    color-mix(in srgb, var(--gmtop) 0%, #0a0a0c) 34%,
     color-mix(in srgb, var(--color-bg) 0%, #0a0a0c) 66%,
     color-mix(in srgb, var(--color-bg) 0.2%, #0a0a0c) 68.1%,
     color-mix(in srgb, var(--color-bg) 1.6%, #0a0a0c) 70.2%,
@@ -1395,7 +1396,7 @@ html:not(.dark) .thb-l svg {
     color-mix(in srgb, var(--color-bg) 100%, #0a0a0c) 100%
   );
   color: #fff;
-  margin-top: clamp(24px, 3vw, 48px);
+  margin-top: 0;
   min-height: clamp(1100px, 132vh, 1320px);
   display: flex;
   align-items: center;
@@ -1622,23 +1623,23 @@ html:not(.dark) .thb-l svg {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-bg) 100%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 99.8%, transparent) 2.1%,
-    color-mix(in srgb, var(--color-bg) 98.4%, transparent) 4.2%,
-    color-mix(in srgb, var(--color-bg) 95.1%, transparent) 6.4%,
-    color-mix(in srgb, var(--color-bg) 89.6%, transparent) 8.5%,
-    color-mix(in srgb, var(--color-bg) 82%, transparent) 10.6%,
-    color-mix(in srgb, var(--color-bg) 72.5%, transparent) 12.8%,
-    color-mix(in srgb, var(--color-bg) 61.6%, transparent) 14.9%,
-    color-mix(in srgb, var(--color-bg) 50%, transparent) 17%,
-    color-mix(in srgb, var(--color-bg) 38.4%, transparent) 19.1%,
-    color-mix(in srgb, var(--color-bg) 27.5%, transparent) 21.2%,
-    color-mix(in srgb, var(--color-bg) 18%, transparent) 23.4%,
-    color-mix(in srgb, var(--color-bg) 10.4%, transparent) 25.5%,
-    color-mix(in srgb, var(--color-bg) 4.9%, transparent) 27.6%,
-    color-mix(in srgb, var(--color-bg) 1.6%, transparent) 29.8%,
-    color-mix(in srgb, var(--color-bg) 0.2%, transparent) 31.9%,
-    color-mix(in srgb, var(--color-bg) 0%, transparent) 34%,
+    color-mix(in srgb, var(--gmtop) 100%, transparent) 0%,
+    color-mix(in srgb, var(--gmtop) 99.8%, transparent) 2.1%,
+    color-mix(in srgb, var(--gmtop) 98.4%, transparent) 4.2%,
+    color-mix(in srgb, var(--gmtop) 95.1%, transparent) 6.4%,
+    color-mix(in srgb, var(--gmtop) 89.6%, transparent) 8.5%,
+    color-mix(in srgb, var(--gmtop) 82%, transparent) 10.6%,
+    color-mix(in srgb, var(--gmtop) 72.5%, transparent) 12.8%,
+    color-mix(in srgb, var(--gmtop) 61.6%, transparent) 14.9%,
+    color-mix(in srgb, var(--gmtop) 50%, transparent) 17%,
+    color-mix(in srgb, var(--gmtop) 38.4%, transparent) 19.1%,
+    color-mix(in srgb, var(--gmtop) 27.5%, transparent) 21.2%,
+    color-mix(in srgb, var(--gmtop) 18%, transparent) 23.4%,
+    color-mix(in srgb, var(--gmtop) 10.4%, transparent) 25.5%,
+    color-mix(in srgb, var(--gmtop) 4.9%, transparent) 27.6%,
+    color-mix(in srgb, var(--gmtop) 1.6%, transparent) 29.8%,
+    color-mix(in srgb, var(--gmtop) 0.2%, transparent) 31.9%,
+    color-mix(in srgb, var(--gmtop) 0%, transparent) 34%,
     color-mix(in srgb, var(--color-bg) 0%, transparent) 66%,
     color-mix(in srgb, var(--color-bg) 0.2%, transparent) 68.1%,
     color-mix(in srgb, var(--color-bg) 1.6%, transparent) 70.2%,

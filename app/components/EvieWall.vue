@@ -41,6 +41,7 @@ watchEffect((cleanup) => {
 <template>
   <section
     id="evie"
+    tabindex="-1"
     ref="section"
     class="gm"
     aria-labelledby="evie-title"
