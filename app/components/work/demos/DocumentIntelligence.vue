@@ -370,7 +370,7 @@ const dr = computed(() => {
                     display: block;
                     font-family: 'Paper Mono', ui-monospace, monospace;
                     font-size: 11px;
-                    color: #8a8a8a;
+                    color: #6d6d6d;
                     margin-bottom: 8px;
                   "
                   >Agent</span
@@ -772,7 +772,7 @@ const dr = computed(() => {
                   right: 0;
                   text-align: center;
                   font-size: 10px;
-                  color: #8a8a8a;
+                  color: #6d6d6d;
                   white-space: nowrap;
                   letter-spacing: 0em;
                 "
@@ -834,7 +834,7 @@ const dr = computed(() => {
                       flex: 0 0 104px;
                       font-family: 'Paper Mono', ui-monospace, monospace;
                       font-size: 11px;
-                      color: #8a8a8a;
+                      color: #6d6d6d;
                     "
                     >{{ f.key }}</span><span style="flex: 1 1 auto; min-width: 0"
                     ><template v-if="f.editing"
@@ -851,7 +851,13 @@ const dr = computed(() => {
                         type="button"
                         class="drval"
                         @click="f.edit"
-                        :aria-label="'Edit ' + f.key + ', currently ' + f.value"
+                        :aria-label="
+                          'Edit ' +
+                          f.key +
+                          ', currently ' +
+                          f.value +
+                          (f.was ? ' (previously ' + f.orig + ')' : '')
+                        "
                       >
                         {{ f.value
                         }}<template v-if="f.was"

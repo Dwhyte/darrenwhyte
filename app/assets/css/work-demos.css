@@ -116,7 +116,7 @@
 }
 .drwas {
   font-size: 12px;
-  color: #8a8a8a;
+  color: #6d6d6d;
   text-decoration: line-through;
 }
 .drin {
@@ -3494,7 +3494,7 @@
 .dark .drrow {
   border-color: #242424 !important;
 }
-.dark .lt .di .drrow > span:first-child {
+.dark .di .drrow > span:first-child {
   color: #8f8f8a !important;
 }
 .dark .drchip {
@@ -3519,7 +3519,7 @@
   box-shadow: inset 3px 0 0 #4e9a72;
 }
 .dark .drwas {
-  color: #6e6e6a;
+  color: #979792;
 }
 @media (max-width: 640px) {
   .s4bar {
@@ -3710,7 +3710,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     display: flex;
-    z-index: 4;
+    z-index: 6;
     width: 200px;
   }
 }
@@ -3752,4 +3752,30 @@
 .dark .edstep,
 .dark .edbtn:not(.ready):not(.press):not(.done) {
   color: #979792;
+}
+
+.di-ph {
+  color: #696969;
+}
+.putab {
+  color: #fff;
+}
+html:not(.dark) :is(.pufind, .pucreate, .puft) {
+  color: #696969;
+}
+html:not(.dark) .gr {
+  --gi: #176aab;
+  --gc: #896000;
+  --gv: #ac175b;
+  --gok: #15803d;
+  --gerr: #b91539;
+}
+html:not(.dark) :is(.grhead, .grdma, .grof, .grhash) {
+  color: #666d79;
+}
+html:not(.dark) :is(.edtab small, .edh, .edstep, .ednet span) {
+  color: #65696e;
+}
+html:not(.dark) .edbtn:not(.ready):not(.press):not(.done) {
+  color: #565a5f;
 }
