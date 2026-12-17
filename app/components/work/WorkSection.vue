@@ -11,7 +11,6 @@ const included = computed<readonly CompanyId[]>(() => filters[selected.value])
 <template>
   <SectionShell
     id="work"
-    class-inner="max-w-[1240px]"
     aria-labelledby="work-title"
     class="pt-[clamp(96px,11vw,160px)] pb-[clamp(56px,7vw,96px)]"
   >
