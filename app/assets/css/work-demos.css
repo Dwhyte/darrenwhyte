@@ -26,7 +26,7 @@
   border-color: #e8590c;
   background: rgba(232, 89, 12, 0.08);
 }
-.drbox.fixed {
+.drbox.corrected {
   border-color: #2e5842;
   background: rgba(46, 88, 66, 0.1);
 }
@@ -39,7 +39,7 @@
   background: rgba(232, 89, 12, 0.16);
   box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.2);
 }
-.drbox.fixed.hov {
+.drbox.corrected.hov {
   background: rgba(22, 163, 74, 0.16);
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
 }
@@ -74,7 +74,7 @@
 .drbox.review .drtag {
   background: #e8590c;
 }
-.drbox.fixed .drtag {
+.drbox.corrected .drtag {
   background: #2e5842;
 }
 .drrow {
@@ -88,7 +88,7 @@
 .drrow.review {
   box-shadow: inset 3px 0 0 #e8590c;
 }
-.drrow.fixed {
+.drrow.corrected {
   box-shadow: inset 3px 0 0 #2e5842;
 }
 .drval {
@@ -150,7 +150,7 @@
   background: #fdebdf;
   color: #c2410c;
 }
-.drchip.fixed {
+.drchip.corrected {
   background: #e6f6ea;
   color: #16803c;
 }
@@ -3505,7 +3505,7 @@
   background: rgba(232, 89, 12, 0.16);
   color: #fdba8c;
 }
-.dark .drchip.fixed {
+.dark .drchip.corrected {
   background: rgba(74, 222, 128, 0.12);
   color: #86e0a6;
 }
@@ -3515,7 +3515,7 @@
 .dark .drval:hover {
   background: #262626;
 }
-.dark .drrow.fixed {
+.dark .drrow.corrected {
   box-shadow: inset 3px 0 0 #4e9a72;
 }
 .dark .drwas {
@@ -3729,4 +3729,27 @@
   .dark .grtile {
     display: none;
   }
+}
+
+/* Keep the demo controls and secondary labels readable in both themes. */
+.puhd,
+.pubtn.sm {
+  background-color: #4664ec;
+}
+.pureplay,
+.pureplay:hover {
+  background-color: #3451d6;
+}
+.dark .pucreate,
+.dark .pc-name > .puft,
+.dark .grhead,
+.dark .grdma,
+.dark .grof,
+.dark .grhash,
+.dark .grcmd,
+.dark .edtab small,
+.dark .edh,
+.dark .edstep,
+.dark .edbtn:not(.ready):not(.press):not(.done) {
+  color: #979792;
 }

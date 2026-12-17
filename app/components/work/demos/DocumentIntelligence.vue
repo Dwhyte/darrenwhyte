@@ -135,7 +135,7 @@ const dr = computed(() => {
       orig: f.ai,
       was: fixed && value !== f.ai,
       cls:
-        (fixed ? 'fixed' : check ? 'review' : 'ok') +
+        (fixed ? 'corrected' : check ? 'review' : 'ok') +
         (review.hover === f.id ? ' hov' : '') +
         (f.x > 150 ? ' tr' : ''),
       chip: fixed ? 'Corrected' : Math.round(f.c * 100) + '%' + (check ? ' · check' : ''),
