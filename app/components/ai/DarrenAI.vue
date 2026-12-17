@@ -71,9 +71,11 @@ async function handle(value: string) {
     if (phase.value !== 'idle') return openReport(true)
     contact.value = true
     await nextTick()
-    const el = document.querySelector<HTMLInputElement>('#contact input[name=name]')
-    el?.focus({ preventScroll: true })
-    document.querySelector('#contact')?.scrollIntoView({ block: 'center' })
+    requestAnimationFrame(() => {
+      const section = document.getElementById('contact')
+      section?.scrollIntoView({ block: 'center' })
+      section?.querySelector<HTMLInputElement>('input[name=name]')?.focus({ preventScroll: true })
+    })
   } else {
     fromResume.value = value === 'resume'
     await edit(false)
@@ -311,7 +313,9 @@ onBeforeUnmount(() => clearTimeout(timer))
           </div>
         </div>
       </template>
-      <ContactForm v-if="contact && !open" id="contact" :role="role" />
+      <div id="contact">
+        <ContactForm v-if="contact && !open" :role="role" />
+      </div>
     </div>
   </section>
   <FitReport
