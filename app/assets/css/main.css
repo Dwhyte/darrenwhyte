@@ -43,7 +43,7 @@
 :root {
   --gutter: clamp(24px, 6vw, 96px);
   --inset: clamp(18px, 2.8vw, 44px);
-  /* Narrow screens give the column the full width; the guides sit on its edges. */
+  /* Keep the content gutters narrow on mobile. */
   @media (width <= 760px) {
     --gutter: 20px;
     --inset: 0px;
@@ -2834,6 +2834,7 @@ mark {
 }
 
 .pgguide {
+  --guide-offset: calc(var(--gutter) - 12px);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -2848,10 +2849,10 @@ mark {
   transition: background-color 0.4s;
 }
 .pgguide i:first-child {
-  left: var(--gutter);
+  left: calc(var(--guide-offset) + var(--inset));
 }
 .pgguide i:last-child {
-  right: var(--gutter);
+  right: var(--guide-offset);
 }
 .dark .pgguide i {
   background: #1e1e1e;

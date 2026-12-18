@@ -57,7 +57,7 @@ const action = useState('composerAction', () => 'idle')
       </div>
       <div class="intro-copy relative mb-8 max-w-[620px]">
         <span
-          class="absolute -inset-x-4 -inset-y-3 rounded-xl border-[1.5px] border-dashed border-blue transition-opacity"
+          class="absolute -inset-x-4 -inset-y-3 rounded-xl border-[1.5px] border-dashed border-blue transition-opacity min-[761px]:-left-2"
           :class="{ 'opacity-0': !s.box }"
           aria-hidden="true"
         />
