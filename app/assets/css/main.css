@@ -2897,25 +2897,83 @@ mark {
     --tag-hover: white;
   }
   .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl .alab {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--color-link);
+    background-color: color-mix(in srgb, var(--color-agent) 8%, var(--color-bg));
+    border-radius: 9px;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.35s ease,
+      color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .hero[data-agent-stage='merged'] .engfl .alab {
+    border-color: color-mix(in srgb, var(--color-agent) 75%, var(--color-bg));
+    box-shadow: 0 2px 6px -3px color-mix(in srgb, var(--color-agent) 30%, transparent);
+  }
+  .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl .alab::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      var(--color-pm),
+      var(--color-eng) 30%,
+      var(--color-agent) 60%,
+      var(--color-designer)
+    );
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-glide);
+  }
+  .hero[data-agent-stage='stacking'] .engfl .alab::before {
+    opacity: 0.25;
+    animation: agent-color-sweep 0.5s linear both;
   }
   .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl .agent-role {
     display: none;
   }
-  .hero[data-agent-stage='stacking'] .agent-stacking {
-    display: inline-flex;
+  .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .agent-fusion {
+    display: inline-grid;
+    align-items: center;
   }
-  .hero[data-agent-stage='merged'] .agent-merged {
-    display: inline-block;
-    animation: agent-label-in 0.25s var(--ease-glide) both;
+  .agent-fusion > span {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.28s ease,
+      transform 0.32s var(--ease-glide),
+      filter 0.28s ease;
+  }
+  .hero[data-agent-stage='stacking'] .agent-merged,
+  .hero[data-agent-stage='merged'] .agent-stacking {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  .hero[data-agent-stage='stacking'] .agent-merged {
+    transform: translateY(5px) scale(0.96);
+  }
+  .hero[data-agent-stage='stacking'] .agent-stacking {
+    animation: agent-stack-in 0.24s var(--ease-glide) both;
+  }
+  .hero[data-agent-stage='merged'] .agent-stacking {
+    transform: translateY(-4px) scale(0.96);
   }
   .agent-spinner {
     width: 11px;
     height: 11px;
-    border: 1.5px solid currentColor;
-    border-right-color: transparent;
+    border: 1.5px solid var(--color-eng);
+    border-top-color: var(--color-pm);
+    border-right-color: var(--color-agent);
+    border-bottom-color: var(--color-designer);
     border-radius: 50%;
     animation: agent-spin 0.45s linear infinite;
+  }
+  .hero[data-agent-stage='merged'] .agent-spinner {
+    animation: none;
   }
 }
 @keyframes agent-glide {
@@ -2923,11 +2981,12 @@ mark {
     translate: 0 0;
     opacity: 1;
   }
-  72% {
-    opacity: 0.85;
+  78% {
+    opacity: 1;
   }
   100% {
     translate: var(--glide-x) var(--glide-y);
+    scale: 0.92;
     opacity: 0;
   }
 }
@@ -2936,10 +2995,19 @@ mark {
     rotate: 1turn;
   }
 }
-@keyframes agent-label-in {
+@keyframes agent-color-sweep {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes agent-stack-in {
   from {
     opacity: 0;
-    scale: 0.95;
+    transform: translateY(3px);
+    filter: blur(3px);
   }
 }
 @keyframes agent-editor-out {

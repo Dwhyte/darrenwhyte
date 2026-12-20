@@ -37,12 +37,12 @@ const color = computed(
           class="alab inline-block rounded-[7px] border bg-bg px-[9px] py-[3px] font-mono text-[12px] leading-[1.4] whitespace-nowrap text-(--ac) border-(--ac)"
           :class="!tagOnly && 'ml-[14px] mt-0.5'"
           ><span class="agent-role">Darren · {{ roleName }}</span>
-          <template v-if="id === 'e2' && !tagOnly">
-            <span class="agent-stacking hidden items-center gap-1.5">
-              Darren <span class="agent-spinner" />
-            </span>
-            <span class="agent-merged hidden">Darren Agent</span>
-          </template>
+          <span v-if="id === 'e2' && !tagOnly" class="agent-fusion hidden">
+            <span class="agent-stacking flex items-center gap-1.5"
+              >Darren <span class="agent-spinner"
+            /></span>
+            <span class="agent-merged">Darren Agent</span>
+          </span>
         </span>
       </span>
     </span>
