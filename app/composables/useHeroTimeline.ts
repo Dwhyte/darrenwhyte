@@ -15,6 +15,7 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
     box: false,
     typed: 0,
     on: false,
+    agentStage: 'separate' as 'separate' | 'gathering' | 'stacking' | 'merged',
   })
   function measure() {
     const el = root.value
@@ -49,6 +50,8 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
       ax: Math.max(0, Math.min(paragraph.width * 0.68, love.left - r.left - 166)),
       dx: Math.min(edge, paragraph.width + 143),
       dy: paragraph.bottom - r.top - (edge < paragraph.width + 20 ? 12 : 65),
+      'portrait-y': portrait.top - r.top,
+      'copy-y': paragraph.top - r.top,
     }
     for (const [key, value] of Object.entries(pos)) el.style.setProperty('--' + key, value + 'px')
   }
@@ -77,7 +80,7 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
           pending.delete(done)
           done()
         }
-      if (!state.on) raf = requestAnimationFrame(frame)
+      if (state.agentStage !== 'merged') raf = requestAnimationFrame(frame)
     }
     async function edit() {
       await wait(1700)
@@ -126,6 +129,14 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
       state.designer = 'go'
       await wait(1400)
       state.on = true
+      // Let the Designer complete its 2.4s round trip before bringing the cursors together.
+      await wait(1000)
+      measure()
+      state.agentStage = 'gathering'
+      await wait(650)
+      state.agentStage = 'stacking'
+      await wait(500)
+      state.agentStage = 'merged'
     }
     void play()
     watch(
@@ -146,9 +157,10 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
             box: false,
             typed: site.experience.length,
             on: true,
+            agentStage: 'merged',
           })
           nextTick(measure)
-        } else if (show && !state.on) {
+        } else if (show && state.agentStage !== 'merged') {
           last = 0
           raf = requestAnimationFrame(frame)
         }

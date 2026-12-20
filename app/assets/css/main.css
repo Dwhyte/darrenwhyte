@@ -2857,3 +2857,96 @@ mark {
 .dark .pgguide i {
   background: #1e1e1e;
 }
+
+@media (width <= 760px) {
+  .hero[data-agent-stage='merged'] :is(.hc-pm, .hc-agt, .hc-des) {
+    display: none;
+  }
+  .hero[data-agent-stage='merged'] :is(.hsel, .htool).on {
+    animation: agent-editor-out 0.25s ease-out both;
+    pointer-events: none;
+    @media (prefers-reduced-motion: reduce) {
+      opacity: 0;
+    }
+  }
+  .hero:is([data-agent-stage='gathering'], [data-agent-stage='stacking']) :is(.hc-pm, .hc-agt, .hc-des) {
+    pointer-events: none;
+  }
+  .hero:is([data-agent-stage='gathering'], [data-agent-stage='stacking'])
+    :is(.hc-pm, .hc-agt, .hc-des)
+    .agent-glide {
+    animation: agent-glide var(--glide-time) cubic-bezier(0.3, 0, 0.25, 1) both;
+  }
+  .hero .hc-pm {
+    --glide-time: 650ms;
+    --glide-x: calc(var(--ex) - var(--pm-x));
+    --glide-y: calc(var(--ey) - var(--portrait-y) - var(--pm-y));
+  }
+  .hero .hc-agt {
+    --glide-time: 900ms;
+    --glide-x: calc(var(--ex) - var(--ax));
+    --glide-y: calc(var(--ey) - var(--copy-y) + 46px);
+  }
+  .hero .hc-des {
+    --glide-time: 1150ms;
+    --glide-x: calc(var(--ex) - var(--dx));
+    --glide-y: calc(var(--ey) - var(--dy));
+  }
+  .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl {
+    --ac: var(--color-agent);
+    --tag-hover: white;
+  }
+  .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl .alab {
+    color: var(--color-link);
+  }
+  .hero:is([data-agent-stage='stacking'], [data-agent-stage='merged']) .engfl .agent-role {
+    display: none;
+  }
+  .hero[data-agent-stage='stacking'] .agent-stacking {
+    display: inline-flex;
+  }
+  .hero[data-agent-stage='merged'] .agent-merged {
+    display: inline-block;
+    animation: agent-label-in 0.25s var(--ease-glide) both;
+  }
+  .agent-spinner {
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: agent-spin 0.45s linear infinite;
+  }
+}
+@keyframes agent-glide {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.85;
+  }
+  100% {
+    translate: var(--glide-x) var(--glide-y);
+    opacity: 0;
+  }
+}
+@keyframes agent-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes agent-label-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes agent-editor-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

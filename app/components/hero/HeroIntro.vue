@@ -16,7 +16,7 @@ const action = useState('composerAction', () => 'idle')
       <div class="mx-auto h-full w-px bg-hairline/70" />
     </div>
     <ThemeSwitch />
-    <div ref="root" class="hero relative max-w-[1060px]">
+    <div ref="root" class="hero relative max-w-[1060px]" :data-agent-stage="s.agentStage">
       <h1 id="name" class="in text-[20px] leading-[1.3] font-medium tracking-[-.02em]">{{ site.name }}</h1>
       <p class="in mt-0.5 font-mono text-[13px] text-fg-4">{{ site.meta }}</p>
       <PortraitCard />
@@ -69,7 +69,10 @@ const action = useState('composerAction', () => 'idle')
         </p>
         <AgentCursor role-name="Agent" :class="{ go: s.agent }" />
       </div>
-      <div class="flex flex-wrap items-center gap-x-[22px] gap-y-3" :class="s.buttons ? 'in' : 'pre'">
+      <div
+        class="flex flex-col items-start gap-y-2 min-[761px]:flex-row min-[761px]:flex-wrap min-[761px]:items-center min-[761px]:gap-x-[22px] min-[761px]:gap-y-3"
+        :class="s.buttons ? 'in' : 'pre'"
+      >
         <SpecularButton hero :on="s.on" href="#ai" @click="action = 'role'"
           >See how I fit your role</SpecularButton
         >
@@ -78,7 +81,7 @@ const action = useState('composerAction', () => 'idle')
           class="inline-flex min-h-11 items-center text-[15px] underline decoration-[#c9c9c9] underline-offset-5"
           >Explore my work</a
         >
-        <span class="font-mono text-[12px] text-fg-4">One person. Every hat.</span>
+        <span class="hidden font-mono text-[12px] text-fg-4 min-[761px]:inline">One person. Every hat.</span>
       </div>
       <AgentCursor role-name="Engineer" :class="s.engineer" />
       <AgentCursor role-name="Designer" :class="s.designer" />
